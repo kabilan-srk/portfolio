@@ -9,15 +9,15 @@ import Contact from './Contact';
 
 export default function Dashboard({ data, contactProps, onOpenTerminal }) {
   return (
-    <main className="dash">
+    <main>
       <Home personal={data.personal} onOpenTerminal={onOpenTerminal} />
-      <div className="bento">
-        <div className="bento-cell span-12"><StatusStrip /></div>
-        <div className="bento-cell panel span-5"><Experience experience={data.experience} /></div>
-        <div className="bento-cell panel span-7"><Projects projects={data.projects} /></div>
-        <div className="bento-cell panel span-12"><Skills skills={data.skills} /></div>
-        <div className="bento-cell panel span-12"><LearningJourney learning={data.learning} /></div>
-        <div className="bento-cell panel span-12"><Contact {...contactProps} /></div>
+      <div className="page">
+        <StatusStrip />
+        <Experience experience={data.experience} />
+        <Projects projects={data.projects} />
+        <Skills skills={data.skills} />
+        <LearningJourney learning={data.learning} />
+        <Contact {...contactProps} />
       </div>
     </main>
   );

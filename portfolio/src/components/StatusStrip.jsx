@@ -7,7 +7,7 @@ import { describeSignals } from '../lib/statusSignals';
 
 const TONE_COLOR = {
   ok: 'var(--status-live)',
-  warn: 'var(--accent)',
+  warn: 'var(--status-plan)',
   unknown: 'var(--text-muted)',
 };
 
@@ -23,11 +23,11 @@ export default function StatusStrip() {
       aria-label="System status"
       style={{
         display: 'flex', flexWrap: 'wrap', gap: '0.75rem 2rem', alignItems: 'center',
-        padding: '0.9rem 1.25rem', border: '1px solid var(--border)',
-        backgroundColor: 'var(--bg-secondary)', fontSize: '0.72rem', letterSpacing: '0.06em',
+        padding: '0.8rem 1.25rem', border: '1px solid var(--border)', borderRadius: '16px',
+        backgroundColor: 'var(--bg-secondary)', fontSize: '0.85rem',
       }}
     >
-      <span style={{ color: 'var(--text-faint)', fontWeight: 700 }}>STATUS</span>
+      <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>Status</span>
       {signals.map(s => (
         <span key={s.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
           <span style={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: TONE_COLOR[s.tone] }} />
