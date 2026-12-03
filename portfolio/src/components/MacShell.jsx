@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Wifi, BatteryFull, Search, Lock, ChevronLeft, ChevronRight, PanelLeft, Share, Plus, Copy, RotateCw,
+  Wifi, BatteryFull, Search, Lock, ChevronLeft, ChevronRight, PanelLeft, Share, Plus, Copy,
   Folder, FileText, Compass, Terminal as TerminalIcon, Mail, Github,
 } from 'lucide-react';
 import { formatMenuClock } from '../lib/macClock';
+import { buildSearchUrl } from '../lib/searchUrl';
 
 const MENUS = ['Safari', 'File', 'Edit', 'View', 'Go', 'Window', 'Help'];
 
@@ -14,6 +15,34 @@ function Clock() {
     return () => clearInterval(id);
   }, []);
   return <span>{formatMenuClock(now)}</span>;
+}
+
+// The address bar is a real search box: Enter opens Google in a new tab and the portfolio stays put.
+function AddressBar({ url }) {
+  const [value, setValue] = useState(url);
+  const submit = (e) => {
+    e.preventDefault();
+    const target = value === url ? null : buildSearchUrl(value);
+    if (!target) return;
+    window.open(target, '_blank', 'noopener,noreferrer');
+    setValue(url);
+    e.currentTarget.querySelector('input').blur();
+  };
+  return (
+    <form className="mac-url" onSubmit={submit} role="search">
+      <Lock size={12} aria-hidden="true" />
+      <input
+        value={value}
+        onChange={e => setValue(e.target.value)}
+        onFocus={e => e.target.select()}
+        onBlur={() => setValue(v => (v.trim() ? v : url))}
+        aria-label="Search Google or enter address"
+        spellCheck={false}
+        autoComplete="off"
+      />
+      <button type="submit" aria-label="Search Google" className="mac-url-go"><Search size={13} /></button>
+    </form>
+  );
 }
 
 function DeskIcon({ icon, label, onClick }) {
@@ -70,7 +99,7 @@ export default function MacShell({ url, resumeUrl, githubUrl, email, onGoTo, onT
           </div>
           <div className="mac-chrome-btn" aria-hidden="true"><PanelLeft size={16} /></div>
           <div className="mac-chrome-btn" aria-hidden="true"><ChevronLeft size={16} /><ChevronRight size={16} /></div>
-          <div className="mac-url"><Lock size={12} aria-hidden="true" /><span>{url}</span><RotateCw size={12} aria-hidden="true" /></div>
+          <AddressBar url={url} />
           <div className="mac-chrome-btn" aria-hidden="true"><Share size={15} /></div>
           <div className="mac-chrome-btn" aria-hidden="true"><Plus size={15} /></div>
           <div className="mac-chrome-btn" aria-hidden="true"><Copy size={15} /></div>
