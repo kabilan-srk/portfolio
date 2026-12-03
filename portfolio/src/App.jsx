@@ -8,6 +8,7 @@ import Terminal from './components/Terminal';
 import CommandPalette from './components/CommandPalette';
 import Boot from './components/Boot';
 import MacShell from './components/MacShell';
+import ResumeViewer from './components/ResumeViewer';
 import { shouldShowBoot, markBootShown } from './lib/bootGate';
 import { buildPaletteItems } from './lib/paletteItems';
 
@@ -23,6 +24,7 @@ export default function App() {
     try { markBootShown(window.sessionStorage); } catch { /* storage unavailable */ }
     setBooting(false);
   };
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [termMin, setTermMin] = useState(false);
   const [termMax, setTermMax] = useState(false);
   const [safariHidden, setSafariHidden] = useState(false);
@@ -81,6 +83,7 @@ export default function App() {
     goToSection,
     toggleView,
     resumeUrl: portfolioData.personal.resumeUrl,
+    openResume: () => setResumeOpen(true),
     projects: portfolioData.projects,
     copyEmail: () => {
       navigator.clipboard?.writeText(EMAIL).then(() => flash('EMAIL COPIED'), () => flash('COPY FAILED'));
@@ -148,7 +151,7 @@ export default function App() {
     {booting && <Boot onDone={finishBoot} />}
     <MacShell
       url="kabilansrk.me"
-      resumeUrl={portfolioData.personal.resumeUrl}
+      onOpenResume={() => setResumeOpen(true)}
       githubUrl="https://github.com/kabilan-srk"
       email={EMAIL}
       onGoTo={goToSection}
@@ -159,7 +162,7 @@ export default function App() {
       onSafariMax={() => setSafariMax(m => !m)}
       onHome={() => (safariHidden ? setSafariHidden(false) : goToSection('home'))}
       termOpen={view === 'terminal'}
-      overlay={view === 'terminal' && (
+      overlay={<>{resumeOpen && <ResumeViewer url={portfolioData.personal.resumeUrl} onClose={() => setResumeOpen(false)} />}{view === 'terminal' && (
         <Terminal
           onExit={closeTerminal}
           onMinimize={() => setTermMin(true)}
@@ -169,7 +172,7 @@ export default function App() {
           goToSection={goToSection}
           portfolioData={portfolioData}
         />
-      )}
+      )}</>}
     >
     <div style={{ minHeight: '100%', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
       <Navigation
@@ -192,6 +195,7 @@ export default function App() {
       <Dashboard
         data={portfolioData}
         onOpenTerminal={openTerminal}
+        onOpenResume={() => setResumeOpen(true)}
         contactProps={{ formData, formErrors, isSubmitting, submitStatus, handleInputChange, handleSubmit }}
       />
 

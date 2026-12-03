@@ -623,3 +623,33 @@ section[id] { scroll-margin-top: 4.5rem; }
     content: ''; position: absolute; bottom: -7px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgba(255, 255, 255, 0.85);
   }
 }
+
+/* ========== RESUME VIEWER: full-screen sheet on small screens, Preview-style window on wide ones ========== */
+.resume-win {
+  position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; background: #fff; color: #e5e7eb;
+}
+.resume-bar { flex: none; display: flex; align-items: center; gap: 0.8rem; padding: 0 0.9rem; height: 44px; background: #2b2d31; }
+.resume-title { flex: 1; text-align: center; font-size: 0.8rem; color: #c7cad1; }
+.resume-open, .resume-x {
+  display: inline-flex; align-items: center; gap: 0.3rem; font: inherit; font-size: 0.78rem; color: #c7cad1; text-decoration: none;
+  background: rgba(255, 255, 255, 0.1); border: none; border-radius: 8px; padding: 0.3rem 0.65rem; cursor: pointer;
+}
+.resume-open:hover, .resume-x:hover { background: rgba(255, 255, 255, 0.18); }
+.resume-lights { display: none; gap: 8px; }
+.resume-light { width: 12px; height: 12px; padding: 0; border: none; border-radius: 50%; background: #ff5f57; cursor: pointer; }
+.resume-min { background: #febc2e; }
+.resume-zoom { background: #28c840; }
+.resume-lights:hover .resume-light { filter: brightness(0.85); }
+.resume-frame { flex: 1; width: 100%; border: none; background: #fff; }
+
+@media (min-width: 1280px) {
+  .resume-win {
+    inset: auto; position: absolute; top: 70px; left: 50%; transform: translateX(-50%); z-index: 20;
+    width: min(760px, calc(100vw - 340px)); height: calc(100vh - 190px); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.15);
+    transition: left 0.25s ease, width 0.25s ease, top 0.25s ease, height 0.25s ease, transform 0.25s ease, border-radius 0.25s ease;
+  }
+  .resume-win.is-max { top: 30px; left: 0; width: 100%; height: calc(100vh - 122px); transform: none; border-radius: 0; }
+  .resume-lights { display: flex; }
+  .resume-x { display: none; }
+}
