@@ -20,8 +20,14 @@ function Clock() {
 }
 
 // The address bar is a real search box: Enter opens Google in a new tab and the portfolio stays put.
-function AddressBar({ url }) {
+function AddressBar({ url, focusKey }) {
   const [value, setValue] = useState(url);
+  const inputRef = useRef(null);
+  useEffect(() => {
+    if (!focusKey) return;
+    setValue('');
+    inputRef.current?.focus();
+  }, [focusKey]);
   const submit = (e) => {
     e.preventDefault();
     const target = value === url ? null : buildSearchUrl(value);
@@ -34,6 +40,7 @@ function AddressBar({ url }) {
     <form className="mac-url" onSubmit={submit} role="search">
       <Lock size={12} aria-hidden="true" />
       <input
+        ref={inputRef}
         value={value}
         onChange={e => setValue(e.target.value)}
         onFocus={e => e.target.select()}
@@ -101,8 +108,17 @@ function Dock({ items }) {
 
 // Desktop scene around the page on wide screens; below 1280px the CSS makes every wrapper
 // transparent and hides the chrome, so phones and tablets get the plain page.
-export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, activeSection, canBack, canForward, onBack, onForward, onToggleTerminal, overlay, safariHidden, safariMax, onSafariClose, onSafariMax, onHome, termOpen, children }) {
+export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, onShare, activeSection, canBack, canForward, onBack, onForward, onToggleTerminal, overlay, safariHidden, safariMax, onSafariClose, onSafariMax, onHome, termOpen, children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [overviewOpen, setOverviewOpen] = useState(false);
+  const [searchKey, setSearchKey] = useState(0);
+
+  useEffect(() => {
+    if (!overviewOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setOverviewOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [overviewOpen]);
   return (
     <div className="mac-desktop">
       <div className="mac-menubar">
@@ -140,13 +156,26 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
             <button type="button" className="mac-nav-btn" aria-label="Back" title="Back" disabled={!canBack} onClick={onBack}><ChevronLeft size={16} /></button>
             <button type="button" className="mac-nav-btn" aria-label="Forward" title="Forward" disabled={!canForward} onClick={onForward}><ChevronRight size={16} /></button>
           </div>
-          <AddressBar url={url} />
-          <div className="mac-chrome-btn" aria-hidden="true"><Share size={15} /></div>
-          <div className="mac-chrome-btn" aria-hidden="true"><Plus size={15} /></div>
-          <div className="mac-chrome-btn" aria-hidden="true"><Copy size={15} /></div>
+          <AddressBar url={url} focusKey={searchKey} />
+          <div className="mac-chrome-btn"><button type="button" className="mac-nav-btn" aria-label="Share" title="Copy link" onClick={onShare}><Share size={15} /></button></div>
+          <div className="mac-chrome-btn"><button type="button" className="mac-nav-btn" aria-label="New tab" title="New tab: search Google" onClick={() => setSearchKey(k => k + 1)}><Plus size={15} /></button></div>
+          <div className="mac-chrome-btn"><button type="button" className="mac-nav-btn" aria-label="Show tab overview" aria-pressed={overviewOpen} title="Show tab overview" onClick={() => setOverviewOpen(o => !o)}><Copy size={15} /></button></div>
         </div>
         <div className="mac-body">
           <div className="mac-scroll">{children}</div>
+          {overviewOpen && (
+            <div className="mac-overview" role="dialog" aria-label="Tab overview" onClick={() => setOverviewOpen(false)}>
+              <div className="mac-overview-grid" onClick={e => e.stopPropagation()}>
+                {SECTIONS.map((s, i) => (
+                  <button key={s.id} type="button" className={`mac-overview-card${activeSection === s.id ? ' is-active' : ''}`}
+                    onClick={() => { onGoTo(s.id); setOverviewOpen(false); }}>
+                    <span className="mac-overview-num">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="mac-overview-name">{s.label.charAt(0) + s.label.slice(1).toLowerCase()}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           <aside className={`mac-side${sidebarOpen ? ' is-open' : ''}`} aria-label="Sidebar" aria-hidden={!sidebarOpen || undefined} inert={!sidebarOpen || undefined}>
             <p className="mac-side-head">Sections</p>
             {SECTIONS.map(s => (
