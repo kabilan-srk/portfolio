@@ -12,35 +12,36 @@ export const portfolioData = {
   },
   experience: [
     {
-      category: "ASSOCIATE SITE RELIABILITY ENGINEER",
-      organization: "KISSFLOW",
-      role: "FULL-TIME",
-      duration: "2025 - PRESENT",
+      category: "Associate Site Reliability Engineer",
+      organization: "Kissflow",
+      role: "Full-time",
+      duration: "2025 - Present",
       achievements: [
-        "LEARNING PRODUCTION SRE WORKFLOWS INCLUDING INCIDENT RESPONSE AND ON-CALL ROTATIONS",
-        "EXPLORING GCP INFRASTRUCTURE, KUBERNETES CLUSTER OPERATIONS, AND CONTAINER LIFECYCLE MANAGEMENT",
-        "STUDYING MONITORING AND OBSERVABILITY PATTERNS USING CLOUD MONITORING AND CLOUD LOGGING"
+        "Learning production SRE workflows, including incident response and on-call rotations",
+        "Exploring GCP infrastructure, Kubernetes cluster operations, and container lifecycle management",
+        "Studying monitoring and observability patterns using Cloud Monitoring and Cloud Logging"
       ]
     },
     {
-      category: "HEAD - PROJECT MANAGEMENT",
-      organization: "LICET - PATTARAI",
-      role: "CREW MEMBER",
-      duration: "2023 - MAY 2026",
+      category: "Head, Project Management",
+      organization: "LICET - Pattarai",
+      role: "Crew member",
+      duration: "2023 - May 2026",
       achievements: [
-        "MENTORED A TEAM OF STUDENTS AND SECURED SECOND PLACE IN SOFTWARE CATEGORY",
-        "COORDINATED CROSS-FUNCTIONAL TEAMS ACROSS DESIGN, DEVELOPMENT, AND DEPLOYMENT TRACKS"
+        "Mentored a team of students and secured second place in the software category",
+        "Coordinated cross-functional teams across design, development, and deployment tracks"
       ]
     }
   ],
   projects: [
     {
-      name: "BUILD SOUND PLUGIN",
-      description: "OPEN SOURCE JENKINS PLUGIN THAT PLAYS A SOUND AND OPTIONAL DESKTOP NOTIFICATION IN THE BROWSER OF THE USER WHO STARTED A BUILD WHEN IT FINISHES. OPT-IN PER USER, NO ADMIN CONFIG. HOSTING REQUEST OPEN WITH JENKINS-INFRA.",
-      technologies: ["JAVA", "JENKINS", "GITHUB ACTIONS"],
+      name: "Build Sound Plugin",
+      category: "Open source · Jenkins plugin",
+      description: "Open source Jenkins plugin that plays a sound, and optionally shows a desktop notification, in the browser of the user who started a build when it finishes. Opt-in per user, no admin config. Hosting request open with jenkins-infra.",
+      technologies: ["Java", "Jenkins", "GitHub Actions"],
       statusSource: { repo: "jenkins-infra/repository-permissions-updater", issue: 5450 },
-      badge: "HOSTING REQUESTED",
-      liveLabel: "[HOSTING REQUEST]",
+      badge: "Hosting requested",
+      liveLabel: "Hosting request",
       liveUrl: "https://github.com/jenkins-infra/repository-permissions-updater/issues/5450",
       githubUrl: "https://github.com/kabilan-srk/build-sound-plugin"
     }
