@@ -124,60 +124,18 @@ export default function Terminal({ onExit, goToSection, portfolioData }) {
     <>
 
       <div
-        className="dark-surface"
-        style={{
-          position: 'fixed',
-          inset: 0,
-          backgroundColor: 'var(--bg-primary)',
-          zIndex: 9999,
-          display: 'flex',
-          flexDirection: 'column',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.8rem',
-          overflow: 'hidden',
-        }}
+        className="dark-surface mac-term"
         onClick={e => e.stopPropagation()}
       >
         {/* Title bar */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: '0.5rem 1rem',
-          borderBottom: '1px solid var(--border)',
-          backgroundColor: 'var(--bg-secondary)',
-          flexShrink: 0,
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span className="status-dot status-dot--live" style={{ width: '8px', height: '8px' }} />
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem', letterSpacing: '0.08em' }}>
-              KABILAN@PORTFOLIO:~$
-            </span>
+        <div className="mac-term-bar">
+          <div className="mac-term-lights">
+            <button type="button" className="mac-term-light mac-term-close" aria-label="Close terminal" title="Close" onClick={onExit} />
+            <button type="button" className="mac-term-light mac-term-min" aria-label="Minimise terminal" title="Minimise" onClick={onExit} />
+            <span className="mac-term-light mac-term-zoom" aria-hidden="true" />
           </div>
-          <button
-            onClick={onExit}
-            style={{
-              background: 'none',
-              border: '1px solid var(--border)',
-              color: 'var(--text-muted)',
-              cursor: 'pointer',
-              padding: '0.2rem 0.5rem',
-              fontSize: '0.7rem',
-              fontFamily: 'var(--font-mono)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.3rem',
-              transition: 'color 0.2s, border-color 0.2s',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.color = 'var(--accent)';
-              e.currentTarget.style.borderColor = 'var(--border-accent)';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.color = 'var(--text-muted)';
-              e.currentTarget.style.borderColor = 'var(--border)';
-            }}
-          >
+          <span className="mac-term-title">kabilan@portfolio: ~</span>
+          <button type="button" className="mac-term-gui" onClick={onExit}>
             <X size={12} /> [GUI]
           </button>
         </div>

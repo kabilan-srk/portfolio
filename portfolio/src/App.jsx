@@ -139,6 +139,13 @@ export default function App() {
       email={EMAIL}
       onGoTo={goToSection}
       onToggleTerminal={toggleView}
+      overlay={view === 'terminal' && (
+        <Terminal
+          onExit={() => setView('dashboard')}
+          goToSection={goToSection}
+          portfolioData={portfolioData}
+        />
+      )}
     >
     <div style={{ minHeight: '100%', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
       <Navigation
@@ -147,14 +154,6 @@ export default function App() {
         name={portfolioData.personal.name}
         onToggleTerminal={toggleView}
       />
-
-      {view === 'terminal' && (
-        <Terminal
-          onExit={() => setView('dashboard')}
-          goToSection={goToSection}
-          portfolioData={portfolioData}
-        />
-      )}
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} items={paletteItems} />
 
