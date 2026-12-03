@@ -55,10 +55,10 @@ function DeskIcon({ icon, label, onClick }) {
   );
 }
 
-const DOCK_BASE = 54;
+const DOCK_BASE = 48;
 const DOCK_GAP = 8;
-const DOCK_MAX_SCALE = 1.75;
-const DOCK_SIGMA = 62;
+const DOCK_MAX_SCALE = 1.35;
+const DOCK_SIGMA = 46;
 
 // macOS-style dock: icons grow with a smooth falloff around the pointer and push their neighbours apart.
 function Dock({ items }) {
