@@ -150,7 +150,7 @@ export default function App() {
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} items={paletteItems} />
 
       {toast && (
-        <div style={{
+        <div className="dark-surface" style={{
           position: 'fixed', bottom: '1.5rem', left: '50%', transform: 'translateX(-50%)', zIndex: 10000,
           padding: '0.5rem 1rem', backgroundColor: '#0a0c10', border: '1px solid var(--border-accent)',
           color: 'var(--text-primary)', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.1em',

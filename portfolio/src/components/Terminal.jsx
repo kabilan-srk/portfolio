@@ -124,6 +124,7 @@ export default function Terminal({ onExit, goToSection, portfolioData }) {
     <>
 
       <div
+        className="dark-surface"
         style={{
           position: 'fixed',
           inset: 0,

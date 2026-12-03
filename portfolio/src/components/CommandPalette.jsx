@@ -32,6 +32,7 @@ export default function CommandPalette({ open, onClose, items }) {
     <>
       <div onClick={onClose} style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.7)', zIndex: 9998 }} />
       <div
+        className="dark-surface"
         role="dialog"
         aria-label="Command palette"
         style={{
