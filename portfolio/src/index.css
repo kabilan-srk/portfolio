@@ -711,3 +711,24 @@ section[id] { scroll-margin-top: 4.5rem; }
 /* Thumbnails show the settled state: no replayed entrance animations */
 .mac-thumb-inner *, .mac-thumb-inner *::before, .mac-thumb-inner *::after { animation: none !important; transition: none !important; }
 .mac-thumb-inner .hero-line-1, .mac-thumb-inner .hero-line-2, .mac-thumb-inner .hero-line-3 { opacity: 1 !important; transform: none !important; }
+
+@media (min-width: 1280px) {
+  .mac-menubar-right { gap: 0.2rem; }
+  .mac-bar-btn { gap: 0.3rem; align-items: center; font-size: 0.8rem; padding: 0.15rem 0.45rem; cursor: default; }
+  .mac-bar-btn.is-open { background: rgba(255, 255, 255, 0.18); }
+  .mac-status { position: relative; }
+  .mac-pop {
+    position: absolute; top: calc(100% + 4px); right: 0; width: 250px; padding: 14px 16px; border-radius: 12px; z-index: 40; color: #f2f2f2;
+    background: rgba(40, 40, 46, 0.96); backdrop-filter: blur(30px) saturate(1.6); box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.25), 0 14px 40px rgba(0, 0, 0, 0.5);
+    font-size: 0.82rem;
+  }
+  .mac-pop p { margin: 0; }
+  .mac-pop-title { font-weight: 700; margin-bottom: 0.3rem !important; }
+  .mac-pop-big { font-size: 1.7rem; font-weight: 600; margin-bottom: 0.6rem !important; }
+  .mac-pop-row { display: flex; justify-content: space-between; padding: 0.2rem 0; color: #cfd2d8; }
+  .mac-pop-note { color: #9aa0aa; font-size: 0.75rem; margin: 0.3rem 0 0.5rem !important; }
+  .mac-cal { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.78rem; }
+  .mac-cal th { color: #9aa0aa; font-weight: 600; padding: 0.2rem 0; }
+  .mac-cal td { padding: 0.28rem 0; }
+  .mac-cal td.is-today { background: #ff453a; color: #fff; border-radius: 50%; font-weight: 700; }
+}
