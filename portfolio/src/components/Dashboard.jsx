@@ -4,7 +4,6 @@ import StatusStrip from './StatusStrip';
 import Experience from './Experience';
 import Projects from './Projects';
 import Skills from './Skills';
-import LearningJourney from './LearningJourney';
 import Contact from './Contact';
 
 export default function Dashboard({ data, contactProps, onOpenTerminal, onOpenResume }) {
@@ -16,7 +15,6 @@ export default function Dashboard({ data, contactProps, onOpenTerminal, onOpenRe
         <Experience experience={data.experience} />
         <Projects projects={data.projects} />
         <Skills skills={data.skills} />
-        <LearningJourney learning={data.learning} />
         <Contact {...contactProps} />
       </div>
     </main>

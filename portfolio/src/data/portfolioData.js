@@ -52,16 +52,5 @@ export const portfolioData = {
       { id: "work", label: "Used at work", items: ["Jenkins", "Rundeck", "Atlantis", "Helm", "Kubernetes", "Snowflake", "MongoDB Atlas", "Make"] },
       { id: "learning", label: "Learning", items: ["Terraform", "Docker", "Python", "Bash", "JavaScript", "GitHub Actions"] }
     ]
-  },
-  learning: {
-    current: [
-      { topic: "Kubernetes", resource: "Official docs + KodeKloud", status: "in-progress" },
-      { topic: "Terraform", resource: "HashiCorp Learn", status: "in-progress" }
-    ],
-    planned: [
-      { topic: "Prometheus + Grafana", resource: "TBD", status: "planned" },
-      { topic: "ArgoCD / GitOps", resource: "TBD", status: "planned" },
-      { topic: "SLO engineering", resource: "Google SRE book", status: "planned" }
-    ],
   }
 };

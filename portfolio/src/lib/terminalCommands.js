@@ -2,7 +2,7 @@ import { fetchIssue, deriveStatus, timeAgo } from './issueStatus';
 import { resolveSection, SECTIONS } from './sections';
 
 export const COMMANDS = ['help', 'whoami', 'about', 'ls', 'goto', 'cat', 'projects', 'skills', 'status', 'contact', 'open', 'clear', 'exit', 'q'];
-export const GOTO_TARGETS = ['home', 'experience', 'projects', 'skills', 'toolkit', 'learning', 'contact'];
+export const GOTO_TARGETS = ['home', 'experience', 'projects', 'skills', 'toolkit', 'contact'];
 export const CAT_TARGETS = ['experience', 'projects'];
 
 const normalize = (str) => str.toLowerCase().replace(/[-_]+/g, ' ').trim();
