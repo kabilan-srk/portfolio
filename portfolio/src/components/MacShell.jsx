@@ -100,7 +100,7 @@ function Dock({ items }) {
 
 // Desktop scene around the page on wide screens; below 1280px the CSS makes every wrapper
 // transparent and hides the chrome, so phones and tablets get the plain page.
-export default function MacShell({ url, resumeUrl, githubUrl, email, onGoTo, onToggleTerminal, overlay, safariHidden, safariMax, onSafariClose, onSafariMax, onHome, termOpen, children }) {
+export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, onToggleTerminal, overlay, safariHidden, safariMax, onSafariClose, onSafariMax, onHome, termOpen, children }) {
   return (
     <div className="mac-desktop">
       <div className="mac-menubar">
@@ -121,10 +121,7 @@ export default function MacShell({ url, resumeUrl, githubUrl, email, onGoTo, onT
         <DeskIcon label="Projects" onClick={() => onGoTo('projects')} icon={<Folder size={56} strokeWidth={1.4} />} />
         <DeskIcon label="Skills" onClick={() => onGoTo('skills')} icon={<Folder size={56} strokeWidth={1.4} />} />
         <DeskIcon label="Contact" onClick={() => onGoTo('contact')} icon={<Folder size={56} strokeWidth={1.4} />} />
-        <a className="mac-desk-icon" href={resumeUrl} target="_blank" rel="noreferrer">
-          <FileText size={56} strokeWidth={1.2} className="mac-file" />
-          <span>Resume.pdf</span>
-        </a>
+        <DeskIcon label="Resume.pdf" onClick={onOpenResume} icon={<FileText size={56} strokeWidth={1.2} className="mac-file" />} />
       </div>
 
       <div className={`mac-window${safariHidden ? ' is-min' : ''}${safariMax ? ' is-max' : ''}`} aria-hidden={safariHidden || undefined}>
@@ -155,7 +152,7 @@ export default function MacShell({ url, resumeUrl, githubUrl, email, onGoTo, onT
           { label: 'Terminal', icon: <TerminalTileIcon />, open: termOpen, onClick: onToggleTerminal },
           { label: 'Mail', icon: <MailIcon />, href: `mailto:${email}` },
           { label: 'GitHub', icon: <GithubTileIcon />, href: githubUrl },
-          { label: 'Resume', icon: <ResumeIcon />, href: resumeUrl },
+          { label: 'Resume', icon: <ResumeIcon />, onClick: onOpenResume },
         ]}
       />
     </div>

@@ -4,7 +4,7 @@ import DotField from './DotField';
 
 const capitalize = (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
 
-export default function Home({ personal, onOpenTerminal }) {
+export default function Home({ personal, onOpenTerminal, onOpenResume }) {
   const [reducedMotion] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
   );
@@ -31,7 +31,17 @@ export default function Home({ personal, onOpenTerminal }) {
           </div>
 
           <div className="hero-actions">
-            <a className="btn btn-solid" href={personal.resumeUrl} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-solid"
+              href={personal.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => {
+                if (!onOpenResume || e.metaKey || e.ctrlKey || e.shiftKey) return; // modified click keeps the new-tab behaviour
+                e.preventDefault();
+                onOpenResume();
+              }}
+            >
               <Download size={16} /> Resume
             </a>
             <a className="btn btn-outline" href="#contact">

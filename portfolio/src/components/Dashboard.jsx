@@ -7,10 +7,10 @@ import Skills from './Skills';
 import LearningJourney from './LearningJourney';
 import Contact from './Contact';
 
-export default function Dashboard({ data, contactProps, onOpenTerminal }) {
+export default function Dashboard({ data, contactProps, onOpenTerminal, onOpenResume }) {
   return (
     <main>
-      <Home personal={data.personal} onOpenTerminal={onOpenTerminal} />
+      <Home personal={data.personal} onOpenTerminal={onOpenTerminal} onOpenResume={onOpenResume} />
       <div className="page">
         <StatusStrip />
         <Experience experience={data.experience} />
