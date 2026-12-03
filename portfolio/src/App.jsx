@@ -62,13 +62,13 @@ export default function App() {
 
   const validateForm = () => {
     const errors = {};
-    if (!formData.name.trim()) errors.name = 'NAME REQUIRED';
+    if (!formData.name.trim()) errors.name = 'Enter your name';
     if (!formData.email.trim()) {
-      errors.email = 'EMAIL REQUIRED';
+      errors.email = 'Enter your email';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errors.email = 'INVALID EMAIL FORMAT';
+      errors.email = 'Enter a valid email address';
     }
-    if (!formData.message.trim()) errors.message = 'MESSAGE REQUIRED';
+    if (!formData.message.trim()) errors.message = 'Enter a message';
     return errors;
   };
 
