@@ -87,6 +87,10 @@ export default function App() {
   const EMAIL = 'kabilansrkk@gmail.com';
   const flash = (msg) => { setToast(msg); setTimeout(() => setToast(''), 2000); };
 
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(EMAIL).then(() => flash('EMAIL COPIED'), () => flash('COPY FAILED'));
+  };
+
   const paletteItems = buildPaletteItems({
     view,
     goToSection,
@@ -94,9 +98,7 @@ export default function App() {
     resumeUrl: portfolioData.personal.resumeUrl,
     openResume: () => setResumeOpen(true),
     projects: portfolioData.projects,
-    copyEmail: () => {
-      navigator.clipboard?.writeText(EMAIL).then(() => flash('EMAIL COPIED'), () => flash('COPY FAILED'));
-    },
+    copyEmail,
   });
 
   const validateForm = () => {
@@ -164,6 +166,8 @@ export default function App() {
       githubUrl="https://github.com/kabilan-srk"
       email={EMAIL}
       onGoTo={goToSection}
+      onOpenPalette={() => setPaletteOpen(true)}
+      onCopyEmail={copyEmail}
       onShare={() => navigator.clipboard?.writeText('https://kabilansrk.me').then(() => flash('LINK COPIED'), () => flash('COPY FAILED'))}
       activeSection={activeSection}
       canBack={canBack(navHistory)}
