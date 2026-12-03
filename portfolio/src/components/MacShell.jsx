@@ -1,0 +1,89 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Wifi, BatteryFull, Search, Lock, ChevronLeft, ChevronRight, PanelLeft, Share, Plus, Copy, RotateCw,
+  Folder, FileText, Compass, Terminal as TerminalIcon, Mail, Github,
+} from 'lucide-react';
+import { formatMenuClock } from '../lib/macClock';
+
+const MENUS = ['Safari', 'File', 'Edit', 'View', 'Go', 'Window', 'Help'];
+
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 15000);
+    return () => clearInterval(id);
+  }, []);
+  return <span>{formatMenuClock(now)}</span>;
+}
+
+function DeskIcon({ icon, label, onClick }) {
+  return (
+    <button type="button" className="mac-desk-icon" onClick={onClick}>
+      {icon}
+      <span>{label}</span>
+    </button>
+  );
+}
+
+function DockItem({ label, bg, onClick, href, children }) {
+  const props = { className: 'mac-dock-item', title: label, 'aria-label': label, style: { background: bg } };
+  return href
+    ? <a {...props} href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">{children}</a>
+    : <button type="button" {...props} onClick={onClick}>{children}</button>;
+}
+
+// Desktop scene around the page on wide screens; below 1280px the CSS makes every wrapper
+// transparent and hides the chrome, so phones and tablets get the plain page.
+export default function MacShell({ url, resumeUrl, githubUrl, email, onGoTo, onToggleTerminal, children }) {
+  return (
+    <div className="mac-desktop">
+      <div className="mac-menubar">
+        <div className="mac-menubar-left">
+          <span className="mac-mark">k.</span>
+          {MENUS.map((m, i) => <span key={m} className={i === 0 ? 'mac-menu-strong' : undefined}>{m}</span>)}
+        </div>
+        <div className="mac-menubar-right">
+          <BatteryFull size={16} aria-hidden="true" />
+          <Wifi size={15} aria-hidden="true" />
+          <Search size={14} aria-hidden="true" />
+          <Clock />
+        </div>
+      </div>
+
+      <div className="mac-icons">
+        <DeskIcon label="Experience" onClick={() => onGoTo('experience')} icon={<Folder size={56} strokeWidth={1.4} />} />
+        <DeskIcon label="Projects" onClick={() => onGoTo('projects')} icon={<Folder size={56} strokeWidth={1.4} />} />
+        <DeskIcon label="Skills" onClick={() => onGoTo('skills')} icon={<Folder size={56} strokeWidth={1.4} />} />
+        <DeskIcon label="Contact" onClick={() => onGoTo('contact')} icon={<Folder size={56} strokeWidth={1.4} />} />
+        <a className="mac-desk-icon" href={resumeUrl} target="_blank" rel="noreferrer">
+          <FileText size={56} strokeWidth={1.2} className="mac-file" />
+          <span>Resume.pdf</span>
+        </a>
+      </div>
+
+      <div className="mac-window">
+        <div className="mac-chrome">
+          <div className="mac-lights" aria-hidden="true"><i /><i /><i /></div>
+          <div className="mac-chrome-btn" aria-hidden="true"><PanelLeft size={16} /></div>
+          <div className="mac-chrome-btn" aria-hidden="true"><ChevronLeft size={16} /><ChevronRight size={16} /></div>
+          <div className="mac-url"><Lock size={12} aria-hidden="true" /><span>{url}</span><RotateCw size={12} aria-hidden="true" /></div>
+          <div className="mac-chrome-btn" aria-hidden="true"><Share size={15} /></div>
+          <div className="mac-chrome-btn" aria-hidden="true"><Plus size={15} /></div>
+          <div className="mac-chrome-btn" aria-hidden="true"><Copy size={15} /></div>
+        </div>
+        <div className="mac-body">
+          <div className="mac-scroll">{children}</div>
+        </div>
+      </div>
+
+      <nav className="mac-dock" aria-label="Dock">
+        <DockItem label="Home" bg="linear-gradient(160deg,#5ac8fa,#0a63d6)" onClick={() => onGoTo('home')}><Compass size={26} color="#fff" /></DockItem>
+        <DockItem label="Projects" bg="linear-gradient(160deg,#7cd1f7,#2b8fd9)" onClick={() => onGoTo('projects')}><Folder size={26} color="#fff" /></DockItem>
+        <DockItem label="Terminal" bg="linear-gradient(160deg,#3a3a3c,#0b0b0c)" onClick={onToggleTerminal}><TerminalIcon size={26} color="#fff" /></DockItem>
+        <DockItem label="Mail" bg="linear-gradient(160deg,#6cc2ff,#1a6fe0)" href={`mailto:${email}`}><Mail size={26} color="#fff" /></DockItem>
+        <DockItem label="GitHub" bg="linear-gradient(160deg,#4b5563,#111827)" href={githubUrl}><Github size={26} color="#fff" /></DockItem>
+        <DockItem label="Resume" bg="linear-gradient(160deg,#ffb457,#e8590c)" href={resumeUrl}><FileText size={26} color="#fff" /></DockItem>
+      </nav>
+    </div>
+  );
+}
