@@ -9,6 +9,7 @@ import CommandPalette from './components/CommandPalette';
 import Boot from './components/Boot';
 import MacShell from './components/MacShell';
 import ResumeViewer from './components/ResumeViewer';
+import { createHistory, visit, back, forward, canBack, canForward, current } from './lib/sectionHistory';
 import { shouldShowBoot, markBootShown } from './lib/bootGate';
 import { buildPaletteItems } from './lib/paletteItems';
 
@@ -24,6 +25,7 @@ export default function App() {
     try { markBootShown(window.sessionStorage); } catch { /* storage unavailable */ }
     setBooting(false);
   };
+  const [navHistory, setNavHistory] = useState(() => createHistory('home'));
   const [resumeOpen, setResumeOpen] = useState(false);
   const [termMin, setTermMin] = useState(false);
   const [termMax, setTermMax] = useState(false);
@@ -52,12 +54,19 @@ export default function App() {
     if (element) element.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const goToSection = (sectionId) => {
+  const revealSection = (sectionId) => {
     setView('dashboard');
     setTermMin(false);
     setSafariHidden(false);
     requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(sectionId)));
   };
+
+  const goToSection = (sectionId) => {
+    setNavHistory(h => visit(h, sectionId));
+    revealSection(sectionId);
+  };
+  const goBack = () => { const h = back(navHistory); setNavHistory(h); revealSection(current(h)); };
+  const goForward = () => { const h = forward(navHistory); setNavHistory(h); revealSection(current(h)); };
 
   // Ctrl+` keyboard shortcut for terminal
   useEffect(() => {
@@ -155,6 +164,10 @@ export default function App() {
       githubUrl="https://github.com/kabilan-srk"
       email={EMAIL}
       onGoTo={goToSection}
+      canBack={canBack(navHistory)}
+      canForward={canForward(navHistory)}
+      onBack={goBack}
+      onForward={goForward}
       onToggleTerminal={toggleView}
       safariHidden={safariHidden}
       safariMax={safariMax}
@@ -177,7 +190,7 @@ export default function App() {
     <div style={{ minHeight: '100%', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
       <Navigation
         activeSection={activeSection}
-        scrollToSection={scrollToSection}
+        scrollToSection={goToSection}
         name={portfolioData.personal.name}
         onToggleTerminal={toggleView}
       />

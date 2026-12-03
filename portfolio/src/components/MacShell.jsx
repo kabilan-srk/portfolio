@@ -100,7 +100,7 @@ function Dock({ items }) {
 
 // Desktop scene around the page on wide screens; below 1280px the CSS makes every wrapper
 // transparent and hides the chrome, so phones and tablets get the plain page.
-export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, onToggleTerminal, overlay, safariHidden, safariMax, onSafariClose, onSafariMax, onHome, termOpen, children }) {
+export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, canBack, canForward, onBack, onForward, onToggleTerminal, overlay, safariHidden, safariMax, onSafariClose, onSafariMax, onHome, termOpen, children }) {
   return (
     <div className="mac-desktop">
       <div className="mac-menubar">
@@ -132,7 +132,10 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
             <button type="button" className="mac-light mac-light-zoom" aria-label="Maximise window" title="Maximise" onClick={onSafariMax} />
           </div>
           <div className="mac-chrome-btn" aria-hidden="true"><PanelLeft size={16} /></div>
-          <div className="mac-chrome-btn" aria-hidden="true"><ChevronLeft size={16} /><ChevronRight size={16} /></div>
+          <div className="mac-chrome-btn">
+            <button type="button" className="mac-nav-btn" aria-label="Back" title="Back" disabled={!canBack} onClick={onBack}><ChevronLeft size={16} /></button>
+            <button type="button" className="mac-nav-btn" aria-label="Forward" title="Forward" disabled={!canForward} onClick={onForward}><ChevronRight size={16} /></button>
+          </div>
           <AddressBar url={url} />
           <div className="mac-chrome-btn" aria-hidden="true"><Share size={15} /></div>
           <div className="mac-chrome-btn" aria-hidden="true"><Plus size={15} /></div>
