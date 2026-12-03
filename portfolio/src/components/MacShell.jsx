@@ -4,6 +4,7 @@ import {
   Folder, FileText,
 } from 'lucide-react';
 import { formatMenuClock } from '../lib/macClock';
+import { SECTIONS } from '../lib/sections';
 import { buildSearchUrl } from '../lib/searchUrl';
 import { HomeIcon, ProjectsIcon, TerminalTileIcon, MailIcon, GithubTileIcon, ResumeIcon } from './DockIcons';
 
@@ -100,7 +101,8 @@ function Dock({ items }) {
 
 // Desktop scene around the page on wide screens; below 1280px the CSS makes every wrapper
 // transparent and hides the chrome, so phones and tablets get the plain page.
-export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, canBack, canForward, onBack, onForward, onToggleTerminal, overlay, safariHidden, safariMax, onSafariClose, onSafariMax, onHome, termOpen, children }) {
+export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, activeSection, canBack, canForward, onBack, onForward, onToggleTerminal, overlay, safariHidden, safariMax, onSafariClose, onSafariMax, onHome, termOpen, children }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   return (
     <div className="mac-desktop">
       <div className="mac-menubar">
@@ -131,7 +133,9 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
             <button type="button" className="mac-light mac-light-min" aria-label="Minimise window" title="Minimise" onClick={onSafariClose} />
             <button type="button" className="mac-light mac-light-zoom" aria-label="Maximise window" title="Maximise" onClick={onSafariMax} />
           </div>
-          <div className="mac-chrome-btn" aria-hidden="true"><PanelLeft size={16} /></div>
+          <div className="mac-chrome-btn">
+            <button type="button" className="mac-nav-btn" aria-label="Toggle sidebar" aria-pressed={sidebarOpen} title="Show sidebar" onClick={() => setSidebarOpen(o => !o)}><PanelLeft size={16} /></button>
+          </div>
           <div className="mac-chrome-btn">
             <button type="button" className="mac-nav-btn" aria-label="Back" title="Back" disabled={!canBack} onClick={onBack}><ChevronLeft size={16} /></button>
             <button type="button" className="mac-nav-btn" aria-label="Forward" title="Forward" disabled={!canForward} onClick={onForward}><ChevronRight size={16} /></button>
@@ -143,6 +147,18 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
         </div>
         <div className="mac-body">
           <div className="mac-scroll">{children}</div>
+          <aside className={`mac-side${sidebarOpen ? ' is-open' : ''}`} aria-label="Sidebar" aria-hidden={!sidebarOpen || undefined} inert={!sidebarOpen || undefined}>
+            <p className="mac-side-head">Sections</p>
+            {SECTIONS.map(s => (
+              <button key={s.id} type="button" className={`mac-side-item${activeSection === s.id ? ' is-active' : ''}`} onClick={() => onGoTo(s.id)}>
+                {s.label.charAt(0) + s.label.slice(1).toLowerCase()}
+              </button>
+            ))}
+            <p className="mac-side-head">Links</p>
+            <button type="button" className="mac-side-item" onClick={onOpenResume}>Resume</button>
+            <a className="mac-side-item" href={githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+            <a className="mac-side-item" href={`mailto:${email}`}>Email</a>
+          </aside>
         </div>
       </div>
 

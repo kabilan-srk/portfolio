@@ -164,6 +164,7 @@ export default function App() {
       githubUrl="https://github.com/kabilan-srk"
       email={EMAIL}
       onGoTo={goToSection}
+      activeSection={activeSection}
       canBack={canBack(navHistory)}
       canForward={canForward(navHistory)}
       onBack={goBack}
