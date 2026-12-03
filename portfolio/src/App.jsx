@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { portfolioData } from './data/portfolioData';
 import { useScrollSpy } from './hooks/useScrollSpy';
 import Navigation from './components/Navigation';
@@ -23,7 +23,19 @@ export default function App() {
     try { markBootShown(window.sessionStorage); } catch { /* storage unavailable */ }
     setBooting(false);
   };
-  const toggleView = () => setView(v => (v === 'terminal' ? 'dashboard' : 'terminal'));
+  const [termMin, setTermMin] = useState(false);
+  const [termMax, setTermMax] = useState(false);
+  const [safariHidden, setSafariHidden] = useState(false);
+  const [safariMax, setSafariMax] = useState(false);
+  const termMinRef = useRef(false);
+  termMinRef.current = termMin;
+  // The global key handler captures toggleView once, so it reads the live minimised flag from a ref.
+  const toggleView = () => {
+    if (termMinRef.current) { setTermMin(false); setView('terminal'); return; }
+    setView(v => (v === 'terminal' ? 'dashboard' : 'terminal'));
+  };
+  const closeTerminal = () => { setView('dashboard'); setTermMin(false); setTermMax(false); };
+  const openTerminal = () => { setTermMin(false); setView('terminal'); };
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
@@ -40,6 +52,8 @@ export default function App() {
 
   const goToSection = (sectionId) => {
     setView('dashboard');
+    setTermMin(false);
+    setSafariHidden(false);
     requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(sectionId)));
   };
 
@@ -139,9 +153,19 @@ export default function App() {
       email={EMAIL}
       onGoTo={goToSection}
       onToggleTerminal={toggleView}
+      safariHidden={safariHidden}
+      safariMax={safariMax}
+      onSafariClose={() => setSafariHidden(true)}
+      onSafariMax={() => setSafariMax(m => !m)}
+      onHome={() => (safariHidden ? setSafariHidden(false) : goToSection('home'))}
+      termOpen={view === 'terminal'}
       overlay={view === 'terminal' && (
         <Terminal
-          onExit={() => setView('dashboard')}
+          onExit={closeTerminal}
+          onMinimize={() => setTermMin(true)}
+          onMaximize={() => setTermMax(m => !m)}
+          minimized={termMin}
+          maximized={termMax}
           goToSection={goToSection}
           portfolioData={portfolioData}
         />
@@ -167,7 +191,7 @@ export default function App() {
 
       <Dashboard
         data={portfolioData}
-        onOpenTerminal={() => setView('terminal')}
+        onOpenTerminal={openTerminal}
         contactProps={{ formData, formErrors, isSubmitting, submitStatus, handleInputChange, handleSubmit }}
       />
 
