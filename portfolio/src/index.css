@@ -544,32 +544,52 @@ section[id] { scroll-margin-top: 4.5rem; }
   .mac-lights:hover .mac-light, .mac-term-lights:hover .mac-term-light { filter: brightness(0.85); }
   .mac-chrome-btn { display: flex; align-items: center; gap: 0.3rem; padding: 0.35rem 0.6rem; border-radius: 10px; background: rgba(255, 255, 255, 0.08); }
   .mac-url {
-    flex: 1; max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-    height: 30px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); font-size: 0.85rem;
+    position: relative; flex: 1; max-width: 520px; margin: 0 auto; height: 30px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1); font-size: 0.85rem; color: #e5e7eb;
   }
+  .mac-url > svg:first-child { position: absolute; left: 11px; top: 50%; margin-top: -6px; opacity: 0.7; pointer-events: none; }
   .mac-url input {
-    flex: 1; min-width: 0; height: 100%; background: none; border: none; outline: none; text-align: center;
-    color: inherit; font: inherit;
+    width: 100%; height: 100%; box-sizing: border-box; padding: 0 34px; background: none; border: none; outline: none;
+    text-align: center; color: inherit; font: inherit; caret-color: #5ac8fa;
   }
-  .mac-url:focus-within { background: rgba(255, 255, 255, 0.18); box-shadow: 0 0 0 2px #5ac8fa; }
+  .mac-url input::selection { background: #0a84ff; color: #fff; }
+  .mac-url:focus-within { background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 2px #0a84ff; }
   .mac-url:focus-within input { text-align: left; }
-  .mac-url-go { display: none; background: none; border: none; color: inherit; cursor: pointer; padding: 0 0.5rem 0 0; }
+  .mac-url-go {
+    display: none; position: absolute; right: 8px; top: 50%; margin-top: -10px; width: 20px; height: 20px;
+    align-items: center; justify-content: center; padding: 0; background: none; border: none; color: inherit; cursor: pointer; opacity: 0.8;
+  }
   .mac-url:focus-within .mac-url-go { display: flex; }
   .mac-body { position: relative; flex: 1; min-height: 0; transform: translateZ(0); background: var(--bg-primary); }
   .mac-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; background: var(--bg-primary); }
 
   .mac-dock {
-    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 5;
-    display: flex; gap: 0.6rem; padding: 0.5rem 0.7rem; border-radius: 22px;
-    background: rgba(30, 34, 42, 0.55); backdrop-filter: blur(24px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 5;
+    display: flex; align-items: flex-end; gap: 8px; height: 66px; box-sizing: border-box; padding: 6px 10px; border-radius: 22px;
+    background: linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.1)); backdrop-filter: blur(26px) saturate(1.6);
+    box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 30px rgba(0, 0, 0, 0.45);
   }
   .mac-dock-item {
-    width: 54px; height: 54px; border: none; border-radius: 13px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-    transition: transform 0.15s ease;
+    position: relative; flex: none; padding: 0; border: none; cursor: pointer; display: block; text-decoration: none;
+    border-radius: 22.4%; transition: width 0.18s ease-out, height 0.18s ease-out;
   }
-  .mac-dock-item:hover { transform: translateY(-8px) scale(1.15); }
+  .mac-dock.is-hover .mac-dock-item { transition: none; }
+  .mac-dock-item > svg, .mac-dock-glyph { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mac-dock-item::before {
+    content: attr(data-label); position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+    padding: 4px 12px; border-radius: 8px; white-space: nowrap; pointer-events: none; opacity: 0;
+    font: 500 0.8rem/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #f2f2f2;
+    background: rgba(40, 42, 48, 0.85); backdrop-filter: blur(10px); box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: opacity 0.12s ease;
+  }
+  .mac-dock-item:hover::before, .mac-dock-item:focus-visible::before { opacity: 1; }
+  .mac-dock-item.is-bounce { animation: dock-bounce 0.8s ease-out; }
 }
+@keyframes dock-bounce {
+  0%, 100% { transform: translateY(0); } 20% { transform: translateY(-26px); } 40% { transform: translateY(0); }
+  60% { transform: translateY(-14px); } 80% { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) { .mac-dock-item.is-bounce { animation: none; } }
 
 @media (min-width: 1280px) {
   .mac-term {
@@ -599,8 +619,7 @@ section[id] { scroll-margin-top: 4.5rem; }
     transition: transform 0.3s ease, opacity 0.25s ease, visibility 0s linear 0.3s;
   }
   .mac-window.is-max.is-min, .mac-term.is-max.is-min { transform: translateY(60vh) scale(0.15); }
-  .mac-dock-item { position: relative; }
   .mac-dock-item.is-open::after {
-    content: ''; position: absolute; bottom: -8px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgba(255, 255, 255, 0.85);
+    content: ''; position: absolute; bottom: -7px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgba(255, 255, 255, 0.85);
   }
 }

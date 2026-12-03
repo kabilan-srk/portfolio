@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Wifi, BatteryFull, Search, Lock, ChevronLeft, ChevronRight, PanelLeft, Share, Plus, Copy,
-  Folder, FileText, Compass, Terminal as TerminalIcon, Mail, Github,
+  Folder, FileText,
 } from 'lucide-react';
 import { formatMenuClock } from '../lib/macClock';
 import { buildSearchUrl } from '../lib/searchUrl';
+import { HomeIcon, ProjectsIcon, TerminalTileIcon, MailIcon, GithubTileIcon, ResumeIcon } from './DockIcons';
 
 const MENUS = ['Safari', 'File', 'Edit', 'View', 'Go', 'Window', 'Help'];
 
@@ -54,11 +55,47 @@ function DeskIcon({ icon, label, onClick }) {
   );
 }
 
-function DockItem({ label, bg, onClick, href, open, children }) {
-  const props = { className: `mac-dock-item${open ? ' is-open' : ''}`, title: label, 'aria-label': label, style: { background: bg } };
-  return href
-    ? <a {...props} href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">{children}</a>
-    : <button type="button" {...props} onClick={onClick}>{children}</button>;
+const DOCK_BASE = 54;
+const DOCK_GAP = 8;
+const DOCK_MAX_SCALE = 1.75;
+const DOCK_SIGMA = 62;
+
+// macOS-style dock: icons grow with a smooth falloff around the pointer and push their neighbours apart.
+function Dock({ items }) {
+  const ref = useRef(null);
+  const [pointerX, setPointerX] = useState(null);
+  const [bounceKey, setBounceKey] = useState(null);
+
+  const scaleFor = (i) => {
+    if (pointerX === null) return 1;
+    const restOffset = (i - (items.length - 1) / 2) * (DOCK_BASE + DOCK_GAP);
+    const d = pointerX - restOffset;
+    return 1 + (DOCK_MAX_SCALE - 1) * Math.exp(-(d * d) / (2 * DOCK_SIGMA * DOCK_SIGMA));
+  };
+
+  const onMove = (e) => {
+    const r = ref.current.getBoundingClientRect();
+    setPointerX(e.clientX - (r.left + r.width / 2));
+  };
+
+  const activate = (item) => {
+    setBounceKey(item.label);
+    setTimeout(() => setBounceKey(k => (k === item.label ? null : k)), 800);
+    item.onClick?.();
+  };
+
+  return (
+    <nav ref={ref} className={`mac-dock${pointerX === null ? '' : ' is-hover'}`} aria-label="Dock" onMouseMove={onMove} onMouseLeave={() => setPointerX(null)}>
+      {items.map((item, i) => {
+        const size = DOCK_BASE * scaleFor(i);
+        const cls = `mac-dock-item${item.open ? ' is-open' : ''}${bounceKey === item.label ? ' is-bounce' : ''}`;
+        const common = { className: cls, 'data-label': item.label, 'aria-label': item.label, style: { width: size, height: size } };
+        return item.href
+          ? <a key={item.label} {...common} href={item.href} target={item.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer" onClick={() => activate({ label: item.label })}>{item.icon}</a>
+          : <button key={item.label} type="button" {...common} onClick={() => activate(item)}>{item.icon}</button>;
+      })}
+    </nav>
+  );
 }
 
 // Desktop scene around the page on wide screens; below 1280px the CSS makes every wrapper
@@ -111,14 +148,16 @@ export default function MacShell({ url, resumeUrl, githubUrl, email, onGoTo, onT
 
       {overlay}
 
-      <nav className="mac-dock" aria-label="Dock">
-        <DockItem label="Home" bg="linear-gradient(160deg,#5ac8fa,#0a63d6)" open={!safariHidden} onClick={onHome}><Compass size={26} color="#fff" /></DockItem>
-        <DockItem label="Projects" bg="linear-gradient(160deg,#7cd1f7,#2b8fd9)" onClick={() => onGoTo('projects')}><Folder size={26} color="#fff" /></DockItem>
-        <DockItem label="Terminal" bg="linear-gradient(160deg,#3a3a3c,#0b0b0c)" open={termOpen} onClick={onToggleTerminal}><TerminalIcon size={26} color="#fff" /></DockItem>
-        <DockItem label="Mail" bg="linear-gradient(160deg,#6cc2ff,#1a6fe0)" href={`mailto:${email}`}><Mail size={26} color="#fff" /></DockItem>
-        <DockItem label="GitHub" bg="linear-gradient(160deg,#4b5563,#111827)" href={githubUrl}><Github size={26} color="#fff" /></DockItem>
-        <DockItem label="Resume" bg="linear-gradient(160deg,#ffb457,#e8590c)" href={resumeUrl}><FileText size={26} color="#fff" /></DockItem>
-      </nav>
+      <Dock
+        items={[
+          { label: 'Home', icon: <HomeIcon />, open: !safariHidden, onClick: onHome },
+          { label: 'Projects', icon: <ProjectsIcon />, onClick: () => onGoTo('projects') },
+          { label: 'Terminal', icon: <TerminalTileIcon />, open: termOpen, onClick: onToggleTerminal },
+          { label: 'Mail', icon: <MailIcon />, href: `mailto:${email}` },
+          { label: 'GitHub', icon: <GithubTileIcon />, href: githubUrl },
+          { label: 'Resume', icon: <ResumeIcon />, href: resumeUrl },
+        ]}
+      />
     </div>
   );
 }
