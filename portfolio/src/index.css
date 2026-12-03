@@ -215,9 +215,77 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 /* ========== PAGE ========== */
 .page { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 3rem; }
-@media (max-width: 900px) {
-  .experience-card { padding: 1.1rem 1rem !important; }
-  .exp-active-badge { position: static !important; width: fit-content; margin-bottom: 0.75rem; }
+
+/* ========== SECTIONS ========== */
+.section { padding: 4.5rem 0 1rem; }
+.section-head { margin-bottom: 2rem; }
+.section-head h2 {
+  font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 0.5rem;
+}
+.section-head p { color: var(--text-muted); max-width: 40rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.75rem;
+  font-size: 0.85rem; color: var(--text-muted); background: var(--bg-secondary);
+}
+.status-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--border);
+  border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.8rem; font-weight: 600;
+  background: var(--bg-secondary);
+}
+
+/* ========== WORK ========== */
+.work-grid { display: grid; gap: 1.5rem; }
+.work-card {
+  background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 24px; padding: 1.75rem;
+}
+.work-card.featured {
+  background: linear-gradient(160deg, var(--accent-dim), var(--bg-secondary) 55%);
+  border-color: var(--border-accent);
+}
+.work-body { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; }
+.work-card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+.work-num {
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);
+  border: 1px solid var(--border); border-radius: 8px; padding: 0.15rem 0.5rem; background: var(--bg-secondary);
+}
+.work-cat { font-size: 0.95rem; color: var(--text-muted); }
+.work-card h3 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+.work-desc { color: var(--text-muted); max-width: 65ch; }
+.work-thumb { border-radius: 14px; margin-bottom: 1rem; }
+.work-panel {
+  display: flex; flex-direction: column; gap: 1.25rem; align-self: start;
+  background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem;
+}
+.work-panel-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem; }
+.work-meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 0.6rem; }
+.work-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+@media (max-width: 768px) {
+  .work-body { grid-template-columns: 1fr; gap: 1.5rem; }
+  .work-card { padding: 1.25rem; }
+}
+
+/* ========== EXPERIENCE ========== */
+.timeline {
+  list-style: none; position: relative; margin-left: 0.5rem; padding-left: 1.75rem;
+  border-left: 2px solid var(--border);
+}
+.timeline-item { position: relative; margin-bottom: 1.25rem; }
+.timeline-dot {
+  position: absolute; left: calc(-1.75rem - 7px); top: 2rem; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg-primary); border: 2px solid var(--text-faint);
+}
+.timeline-dot.active { background: var(--accent); border-color: var(--accent); animation: pulse-accent 2s ease-in-out infinite; }
+.role-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem 1.6rem; }
+.role-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+.role-card h3 { font-size: 1.5rem; letter-spacing: -0.02em; }
+.role-title { color: var(--accent); font-weight: 600; margin-top: 0.15rem; }
+.role-meta { color: var(--text-muted); font-size: 0.95rem; }
+.role-points { list-style: none; display: grid; gap: 0.6rem; }
+.role-points li { position: relative; padding-left: 1.1rem; color: var(--text-primary); max-width: 65ch; }
+.role-points li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+@media (max-width: 480px) {
+  .role-card { padding: 1.1rem 1.1rem; }
 }
 
 /* ========== BUTTONS ========== */
