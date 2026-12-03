@@ -67,12 +67,11 @@ export default function Footer({ name }) {
         </div>
 
         <p style={{
-          fontSize: '0.7rem',
-          color: 'var(--text-faint)',
-          textAlign: 'center',
-          letterSpacing: '0.08em'
+          fontSize: '0.85rem',
+          color: 'var(--text-muted)',
+          textAlign: 'center'
         }}>
-          © 2025 {name}
+          © {new Date().getFullYear()} {name}
         </p>
       </div>
     </footer>

@@ -194,23 +194,6 @@ h1, h2, h3 { font-family: var(--font-display); }
   color: var(--text-primary);
 }
 
-/* ========== RESPONSIVE NAV ========== */
-@media (max-width: 768px) {
-  nav {
-    padding: 0.75rem 1rem;
-  }
-
-  nav button[data-nav-item="true"] span.nav-label {
-    display: none;
-  }
-}
-
-@media (max-width: 480px) {
-  nav button[data-nav-item="true"] {
-    display: none;
-  }
-}
-
 /* ========== MISC ========== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -230,37 +213,66 @@ h1, h2, h3 { font-family: var(--font-display); }
   .hero-line-1, .hero-line-2, .hero-line-3 { opacity: 1 !important; }
 }
 
-/* ========== DASHBOARD (BENTO) ========== */
-.bento {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1rem;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1.25rem 3rem;
-}
-.bento-cell { min-width: 0; }
-.panel { border: 1px solid var(--border); background-color: var(--bg-secondary); }
-.span-5 { grid-column: span 5; }
-.span-7 { grid-column: span 7; }
-.span-12 { grid-column: span 12; }
-.row-2 { grid-row: span 2; }
-/* Projects panel stretches to the row height; the media area absorbs the extra space */
-.bento-cell > #projects { height: 100%; display: flex; flex-direction: column; }
-#projects > div { flex: 1; display: flex; flex-direction: column; }
-#projects > div > div:last-child { flex: 1; grid-auto-rows: 1fr; }
-#projects .project-card { height: 100%; }
-#projects .project-media { flex: 1 1 auto; }
+/* ========== PAGE ========== */
+.page { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 3rem; }
 @media (max-width: 900px) {
-  .span-5, .span-7, .span-12 { grid-column: span 12; }
-  .row-2 { grid-row: auto; }
-  .bento { padding: 0 0.75rem 2rem; }
-  .bento-cell > section { padding: 1.1rem !important; }
   .experience-card { padding: 1.1rem 1rem !important; }
   .exp-active-badge { position: static !important; width: fit-content; margin-bottom: 0.75rem; }
 }
 @media (max-width: 480px) {
   .scroll-hint { display: none !important; }
+}
+
+/* ========== FLOATING NAV ========== */
+.site-nav {
+  position: fixed; top: 0.75rem; left: 0; right: 0; z-index: 1000;
+  display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+  padding: 0 1.25rem; pointer-events: none;
+}
+.nav-pill {
+  pointer-events: auto; display: flex; align-items: center; gap: 0.25rem;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.35rem 0.45rem; box-shadow: 0 6px 20px rgba(13, 20, 18, 0.06);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.15rem 0.85rem;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em;
+}
+.nav-status { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; }
+.nav-link {
+  background: none; border: none; border-radius: 999px; padding: 0.45rem 0.9rem;
+  font-size: 0.92rem; font-weight: 600; color: var(--text-muted); cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-link:hover { color: var(--text-primary); }
+.nav-link[aria-current="true"] { background: var(--accent-dim); color: var(--accent); }
+.nav-terminal {
+  display: flex; align-items: center; gap: 0.35rem; margin-left: 0.25rem;
+  background: var(--accent); color: #fff; border: none; border-radius: 999px;
+  padding: 0.45rem 0.85rem; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+}
+.nav-menu-wrap { position: relative; pointer-events: auto; display: none; }
+.nav-menu-btn {
+  display: flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem;
+  background: rgba(255, 255, 255, 0.88); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 50%; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(13, 20, 18, 0.06);
+}
+.nav-dropdown {
+  position: absolute; right: 0; top: calc(100% + 0.5rem); min-width: 13rem;
+  display: flex; flex-direction: column; gap: 0.15rem; padding: 0.5rem;
+  background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(13, 20, 18, 0.12);
+}
+.nav-dropdown .nav-link { text-align: left; border-radius: 12px; }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-menu-wrap { display: block; }
+}
+@media (max-width: 420px) {
+  .nav-status { display: none; }
 }
 
 /* ========== ANCHOR OFFSET (fixed nav) ========== */
