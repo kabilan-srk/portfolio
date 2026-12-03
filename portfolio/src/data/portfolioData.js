@@ -4,9 +4,9 @@ import profile from '../assets/KabilanSRK_cropped.jpeg'
 export const portfolioData = {
   personal: {
     name: "KABILAN SRK",
-    title: "ASSOCIATE SITE RELIABILITY ENGINEER",
-    intro: "BUILDING RELIABILITY, ONE SERVICE AT A TIME.",
-    subIntro: "SRE @ KISSFLOW · LEARNING IN PUBLIC",
+    title: "Associate Site Reliability Engineer",
+    intro: "Building reliability, one service at a time.",
+    subIntro: "SRE at Kissflow. Learning in public.",
     headshot: profile,
     resumeUrl: "https://drive.google.com/file/d/1mIQhm9bQ_tDJTxdiYVqNqkRoznYPznFp/view?usp=sharing"
   },
