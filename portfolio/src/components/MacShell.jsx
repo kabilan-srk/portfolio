@@ -1,24 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Wifi, WifiOff, BatteryFull, Search, Lock, ChevronLeft, ChevronRight, PanelLeft, Share, Plus, Copy,
+  Search, Lock, ChevronLeft, ChevronRight, PanelLeft, Share, Plus, Copy,
   Folder, FileText,
 } from 'lucide-react';
-import { formatMenuClock } from '../lib/macClock';
 import MenuBar from './MenuBar';
+import { BatteryStatus, WifiStatus, ClockStatus } from './StatusItems';
 import SectionThumb from './SectionThumb';
 import { SECTIONS } from '../lib/sections';
 import { buildSearchUrl } from '../lib/searchUrl';
 import { HomeIcon, ProjectsIcon, TerminalTileIcon, MailIcon, GithubTileIcon, ResumeIcon } from './DockIcons';
 
-
-function Clock() {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 15000);
-    return () => clearInterval(id);
-  }, []);
-  return <span>{formatMenuClock(now)}</span>;
-}
 
 // The address bar is a real search box: Enter opens Google in a new tab and the portfolio stays put.
 function AddressBar({ url, focusKey }) {
@@ -113,22 +104,6 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [searchKey, setSearchKey] = useState(0);
-  const [online, setOnline] = useState(() => navigator.onLine !== false);
-  const [battery, setBattery] = useState(null);
-
-  useEffect(() => {
-    const up = () => setOnline(true);
-    const down = () => setOnline(false);
-    window.addEventListener('online', up);
-    window.addEventListener('offline', down);
-    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down); };
-  }, []);
-
-  useEffect(() => {
-    let alive = true;
-    navigator.getBattery?.().then(b => { if (alive) setBattery(Math.round(b.level * 100)); }).catch(() => {});
-    return () => { alive = false; };
-  }, []);
 
   const goBackEntry = { label: 'Back', onClick: onBack, disabled: !canBack };
   const goForwardEntry = { label: 'Forward', onClick: onForward, disabled: !canForward };
@@ -185,10 +160,10 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
   return (
     <div className="mac-desktop">
       <MenuBar menus={menus}>
-        <span title={battery === null ? 'Battery' : `Battery ${battery}%`}><BatteryFull size={16} aria-hidden="true" /></span>
-        <span title={online ? 'Wi-Fi: connected' : 'Wi-Fi: offline'}>{online ? <Wifi size={15} aria-hidden="true" /> : <WifiOff size={15} aria-hidden="true" />}</span>
+        <BatteryStatus />
+        <WifiStatus />
         <button type="button" className="mac-bar-btn" aria-label="Search (command palette)" title="Search" onClick={onOpenPalette}><Search size={14} aria-hidden="true" /></button>
-        <Clock />
+        <ClockStatus />
       </MenuBar>
 
       <div className="mac-icons">
