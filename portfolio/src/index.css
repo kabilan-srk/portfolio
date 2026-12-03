@@ -474,6 +474,22 @@ section[id] { scroll-margin-top: 4.5rem; }
 @keyframes boot-fill { to { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .boot-bar-fill { animation: none; width: 100%; } }
 
+/* Terminal: full-screen overlay on small screens, floating macOS window on wide ones */
+.mac-term {
+  position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--bg-primary); font-family: var(--font-mono); font-size: 0.8rem;
+}
+.mac-term-bar {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.5rem 1rem; border-bottom: 1px solid var(--border); background: var(--bg-secondary);
+}
+.mac-term-lights, .mac-term-title { display: none; }
+.mac-term-gui {
+  display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.5rem; background: none; cursor: pointer;
+  border: 1px solid var(--border); color: var(--text-muted); font: inherit; font-size: 0.7rem;
+}
+.mac-term-gui:hover { color: var(--accent); border-color: var(--border-accent); }
+
 @media (max-width: 1279px) {
   .mac-desktop, .mac-window, .mac-body, .mac-scroll { display: contents; }
   .mac-menubar, .mac-icons, .mac-dock, .mac-chrome { display: none; }
@@ -544,4 +560,19 @@ section[id] { scroll-margin-top: 4.5rem; }
     transition: transform 0.15s ease;
   }
   .mac-dock-item:hover { transform: translateY(-8px) scale(1.15); }
+}
+
+@media (min-width: 1280px) {
+  .mac-term {
+    inset: auto; top: 130px; left: 50%; transform: translateX(-50%); width: min(820px, calc(100vw - 340px)); height: min(500px, calc(100vh - 260px));
+    border-radius: 12px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.15); z-index: 20;
+    position: absolute;
+  }
+  .mac-term-bar { position: relative; justify-content: flex-start; padding: 0 0.9rem; height: 38px; background: #2b2d31; }
+  .mac-term-lights { display: flex; gap: 8px; }
+  .mac-term-light { width: 12px; height: 12px; padding: 0; border: none; border-radius: 50%; background: #ff5f57; cursor: pointer; }
+  .mac-term-min { background: #febc2e; }
+  .mac-term-zoom { background: #28c840; }
+  .mac-term-title { display: block; position: absolute; left: 0; right: 0; text-align: center; color: #c7cad1; font-size: 0.75rem; pointer-events: none; }
+  .mac-term-gui { display: none; }
 }

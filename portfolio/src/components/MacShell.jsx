@@ -34,7 +34,7 @@ function DockItem({ label, bg, onClick, href, children }) {
 
 // Desktop scene around the page on wide screens; below 1280px the CSS makes every wrapper
 // transparent and hides the chrome, so phones and tablets get the plain page.
-export default function MacShell({ url, resumeUrl, githubUrl, email, onGoTo, onToggleTerminal, children }) {
+export default function MacShell({ url, resumeUrl, githubUrl, email, onGoTo, onToggleTerminal, overlay, children }) {
   return (
     <div className="mac-desktop">
       <div className="mac-menubar">
@@ -75,6 +75,8 @@ export default function MacShell({ url, resumeUrl, githubUrl, email, onGoTo, onT
           <div className="mac-scroll">{children}</div>
         </div>
       </div>
+
+      {overlay}
 
       <nav className="mac-dock" aria-label="Dock">
         <DockItem label="Home" bg="linear-gradient(160deg,#5ac8fa,#0a63d6)" onClick={() => onGoTo('home')}><Compass size={26} color="#fff" /></DockItem>
