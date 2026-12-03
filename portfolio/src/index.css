@@ -276,8 +276,15 @@ h1, h2, h3 { font-family: var(--font-display); }
   background: var(--bg-primary); border: 2px solid var(--text-faint);
 }
 .timeline-dot.active { background: var(--accent); border-color: var(--accent); animation: pulse-accent 2s ease-in-out infinite; }
-.role-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem 1.6rem; }
-.role-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+.role-card {
+  display: grid; grid-template-columns: 1fr; gap: 1.1rem;
+  background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem 1.6rem;
+}
+.role-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; }
+@media (min-width: 769px) {
+  .role-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 2.5rem; }
+  .role-top { flex-direction: column; justify-content: flex-start; }
+}
 .role-card h3 { font-size: 1.5rem; letter-spacing: -0.02em; }
 .role-title { color: var(--accent); font-weight: 600; margin-top: 0.15rem; }
 .role-meta { color: var(--text-muted); font-size: 0.95rem; }
