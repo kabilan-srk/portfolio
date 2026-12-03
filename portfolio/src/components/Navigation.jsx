@@ -13,10 +13,10 @@ export default function Navigation({ activeSection, scrollToSection, name, onTog
     const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
     const onDown = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setOpen(false); };
     window.addEventListener('keydown', onKey);
-    window.addEventListener('mousedown', onDown);
+    window.addEventListener('pointerdown', onDown);
     return () => {
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener('mousedown', onDown);
+      window.removeEventListener('pointerdown', onDown);
     };
   }, [open]);
 

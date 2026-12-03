@@ -12,7 +12,7 @@
   --text-faint:    #8a9693;
   --border:        #d9e2df;
   --border-accent: rgba(9, 107, 102, 0.35);
-  --status-live:   #16a34a;
+  --status-live:   #15803d;
   --status-plan:   #b45309;
   --font-display:  'Bricolage Grotesque', 'Source Sans 3', system-ui, sans-serif;
   --font-body:     'Source Sans 3', system-ui, -apple-system, sans-serif;
@@ -33,6 +33,7 @@
   --text-faint:    #4a4a46;
   --border:        #2a2d33;
   --border-accent: rgba(255, 176, 0, 0.3);
+  --status-live:   #16a34a;
   --font-body:     var(--font-mono);
   background-color: var(--bg-primary);
   color: var(--text-primary);
@@ -447,7 +448,7 @@ h1, h2, h3 { font-family: var(--font-display); }
   box-shadow: 0 12px 32px rgba(13, 20, 18, 0.12);
 }
 .nav-dropdown .nav-link { text-align: left; border-radius: 12px; }
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .nav-links { display: none; }
   .nav-menu-wrap { display: block; }
 }
