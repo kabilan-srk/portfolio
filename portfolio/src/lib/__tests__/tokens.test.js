@@ -39,14 +39,28 @@ function files(dir) {
 describe('palette tokens', () => {
   const t = rootTokens();
 
-  it.each(['text-primary', 'text-muted', 'accent'])('%s has contrast >= 4.5 on bg-primary', name => {
-    expect(contrast(t[name], t['bg-primary'])).toBeGreaterThanOrEqual(4.5);
+  it.each([
+    ['text-primary', 'bg-primary'], ['text-muted', 'bg-primary'], ['accent', 'bg-primary'],
+    ['text-primary', 'bg-secondary'], ['text-muted', 'bg-secondary'], ['accent', 'bg-secondary'],
+    ['accent', 'bg-tertiary']
+  ])('%s has contrast >= 4.5 on %s', (name, bg) => {
+    expect(contrast(t[name], t[bg])).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('uses the amber-on-charcoal palette', () => {
-    expect(t['bg-primary'].toLowerCase()).toBe('#15171a');
-    expect(t['accent'].toLowerCase()).toBe('#ffb000');
-    expect(t['accent-2'].toLowerCase()).toBe('#ff7a1a');
+  it('uses the light palette', () => {
+    expect(t['bg-primary'].toLowerCase()).toBe('#f6f8f7');
+    expect(t['bg-secondary'].toLowerCase()).toBe('#ffffff');
+    expect(t['accent'].toLowerCase()).toBe('#096b66');
+  });
+
+  it('defines display and body font tokens', () => {
+    expect(t['font-display']).toContain('Bricolage Grotesque');
+    expect(t['font-body']).toContain('Source Sans 3');
+  });
+
+  it('defines a dark-surface scope for the terminal, palette and toast', () => {
+    const css = readFileSync(join(SRC, 'index.css'), 'utf8');
+    expect(css).toMatch(/\.dark-surface\s*{[^}]*--bg-primary:\s*#15171a/);
   });
 
   it('has no hardcoded red left in source', () => {
