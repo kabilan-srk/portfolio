@@ -543,6 +543,9 @@ section[id] { scroll-margin-top: 4.5rem; }
   .mac-light-zoom { background: #28c840; }
   .mac-lights:hover .mac-light, .mac-term-lights:hover .mac-term-light { filter: brightness(0.85); }
   .mac-chrome-btn { display: flex; align-items: center; gap: 0.3rem; padding: 0.35rem 0.6rem; border-radius: 10px; background: rgba(255, 255, 255, 0.08); }
+  .mac-nav-btn { display: flex; padding: 0; background: none; border: none; color: inherit; cursor: pointer; border-radius: 6px; }
+  .mac-nav-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+  .mac-nav-btn:disabled { opacity: 0.35; cursor: default; }
   .mac-url {
     position: relative; flex: 1; max-width: 520px; margin: 0 auto; height: 30px; border-radius: 10px;
     background: rgba(255, 255, 255, 0.1); font-size: 0.85rem; color: #e5e7eb;
