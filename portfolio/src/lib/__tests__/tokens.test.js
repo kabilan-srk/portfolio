@@ -47,6 +47,15 @@ describe('palette tokens', () => {
     expect(contrast(t[name], t[bg])).toBeGreaterThanOrEqual(4.5);
   });
 
+  it.each(['status-live', 'status-plan'])('%s has contrast >= 4.5 on bg-secondary (used as text)', name => {
+    expect(contrast(t[name], t['bg-secondary'])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('keeps the brighter status-live inside the dark scope', () => {
+    const css = readFileSync(join(SRC, 'index.css'), 'utf8');
+    expect(css).toMatch(/\.dark-surface\s*{[^}]*--status-live:\s*#16a34a/);
+  });
+
   it('uses the light palette', () => {
     expect(t['bg-primary'].toLowerCase()).toBe('#f6f8f7');
     expect(t['bg-secondary'].toLowerCase()).toBe('#ffffff');
