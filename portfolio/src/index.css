@@ -732,3 +732,9 @@ section[id] { scroll-margin-top: 4.5rem; }
   .mac-cal td { padding: 0.28rem 0; }
   .mac-cal td.is-today { background: #ff453a; color: #fff; border-radius: 50%; font-weight: 700; }
 }
+
+@media (min-width: 1280px) {
+  .mac-pop-btn { margin-top: 0.5rem; padding: 0.3rem 0.8rem; border: none; border-radius: 7px; background: rgba(255, 255, 255, 0.14); color: inherit; font: inherit; font-size: 0.78rem; cursor: pointer; }
+  .mac-pop-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
+  .mac-pop-btn:disabled { opacity: 0.5; cursor: default; }
+}

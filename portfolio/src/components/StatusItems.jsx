@@ -2,9 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Wifi, WifiOff, Battery, BatteryLow, BatteryMedium, BatteryFull, BatteryCharging } from 'lucide-react';
 import { formatMenuClock } from '../lib/macClock';
 import { monthGrid } from '../lib/calendar';
+import { probeNetwork } from '../lib/netProbe';
+import { portfolioData } from '../data/portfolioData';
 
-function Popover({ label, trigger, children }) {
+function Popover({ label, trigger, onOpen, children }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => { if (open) onOpen?.(); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   const ref = useRef(null);
   useEffect(() => {
     if (!open) return undefined;
@@ -59,30 +62,38 @@ export function BatteryStatus() {
 }
 
 export function WifiStatus() {
-  const read = () => {
-    const c = navigator.connection;
-    return { online: navigator.onLine !== false, type: c?.effectiveType, downlink: c?.downlink, rtt: c?.rtt };
+  const [online, setOnline] = useState(() => navigator.onLine !== false);
+  const [probe, setProbe] = useState({ running: false, result: null });
+
+  const measure = async () => {
+    setProbe(p => ({ ...p, running: true }));
+    const result = await probeNetwork({ pingUrl: window.location.pathname, downloadUrl: portfolioData.personal.headshot });
+    setProbe({ running: false, result });
   };
-  const [net, setNet] = useState(read);
+
   useEffect(() => {
-    const update = () => setNet(read());
-    window.addEventListener('online', update);
-    window.addEventListener('offline', update);
-    navigator.connection?.addEventListener?.('change', update);
-    return () => {
-      window.removeEventListener('online', update);
-      window.removeEventListener('offline', update);
-      navigator.connection?.removeEventListener?.('change', update);
-    };
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down); };
   }, []);
+
+  const { running, result } = probe;
+  const connected = online && (result ? result.reachable : true);
   return (
-    <Popover label="Wi-Fi" trigger={net.online ? <Wifi size={16} aria-hidden="true" /> : <WifiOff size={16} aria-hidden="true" />}>
-      <p className="mac-pop-title">Wi-Fi</p>
-      <p className="mac-pop-big">{net.online ? 'Connected' : 'Offline'}</p>
-      {net.online && net.type && <p className="mac-pop-row"><span>Connection</span><span>{net.type.toUpperCase()}</span></p>}
-      {net.online && net.downlink != null && <p className="mac-pop-row"><span>Downlink</span><span>{net.downlink} Mbps</span></p>}
-      {net.online && net.rtt != null && <p className="mac-pop-row"><span>Latency</span><span>{net.rtt} ms</span></p>}
-      {!net.online && <p className="mac-pop-note">No internet connection. This page keeps working; the contact form and live status need a connection.</p>}
+    <Popover label="Wi-Fi" onOpen={measure} trigger={connected ? <Wifi size={16} aria-hidden="true" /> : <WifiOff size={16} aria-hidden="true" />}>
+      <p className="mac-pop-title">Network</p>
+      <p className="mac-pop-big">{running && !result ? 'Measuring…' : connected ? 'Connected' : 'Offline'}</p>
+      {connected && result && (
+        <>
+          <p className="mac-pop-row"><span>Latency</span><span>{result.latencyMs} ms</span></p>
+          <p className="mac-pop-row"><span>Download</span><span>{result.mbps === null ? '–' : `${result.mbps.toFixed(1)} Mbps`}</span></p>
+          <p className="mac-pop-note">Measured just now between this page and the site's server.</p>
+        </>
+      )}
+      {!connected && !running && <p className="mac-pop-note">Can't reach the site. This page keeps working; the contact form and live status need a connection.</p>}
+      <button type="button" className="mac-pop-btn" disabled={running} onClick={measure}>{running ? 'Testing…' : 'Test again'}</button>
     </Popover>
   );
 }
