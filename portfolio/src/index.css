@@ -538,9 +538,10 @@ section[id] { scroll-margin-top: 4.5rem; }
     background: #2a1f24; color: #e5e7eb;
   }
   .mac-lights { display: flex; gap: 8px; margin-right: 0.5rem; }
-  .mac-lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
-  .mac-lights i:nth-child(2) { background: #febc2e; }
-  .mac-lights i:nth-child(3) { background: #28c840; }
+  .mac-light { width: 12px; height: 12px; padding: 0; border: none; border-radius: 50%; background: #ff5f57; cursor: pointer; }
+  .mac-light-min { background: #febc2e; }
+  .mac-light-zoom { background: #28c840; }
+  .mac-lights:hover .mac-light, .mac-term-lights:hover .mac-term-light { filter: brightness(0.85); }
   .mac-chrome-btn { display: flex; align-items: center; gap: 0.3rem; padding: 0.35rem 0.6rem; border-radius: 10px; background: rgba(255, 255, 255, 0.08); }
   .mac-url {
     flex: 1; max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
@@ -575,4 +576,23 @@ section[id] { scroll-margin-top: 4.5rem; }
   .mac-term-zoom { background: #28c840; }
   .mac-term-title { display: block; position: absolute; left: 0; right: 0; text-align: center; color: #c7cad1; font-size: 0.75rem; pointer-events: none; }
   .mac-term-gui { display: none; }
+}
+
+/* Window states (wide screens only): maximised fills the desktop between menu bar and dock; minimised flies to the dock */
+@media (min-width: 1280px) {
+  .mac-window, .mac-term {
+    transform-origin: 50% 100%;
+    transition: left 0.25s ease, width 0.25s ease, top 0.25s ease, height 0.25s ease, transform 0.3s ease, opacity 0.25s ease, border-radius 0.25s ease;
+  }
+  .mac-window.is-max { left: 0; width: 100%; top: 30px; transform: none; border-radius: 0; }
+  .mac-term.is-max { left: 0; width: 100%; top: 30px; height: calc(100vh - 122px); transform: none; border-radius: 0; }
+  .mac-window.is-min, .mac-term.is-min {
+    transform: translateX(-50%) translateY(60vh) scale(0.15); opacity: 0; visibility: hidden; pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.25s ease, visibility 0s linear 0.3s;
+  }
+  .mac-window.is-max.is-min, .mac-term.is-max.is-min { transform: translateY(60vh) scale(0.15); }
+  .mac-dock-item { position: relative; }
+  .mac-dock-item.is-open::after {
+    content: ''; position: absolute; bottom: -8px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgba(255, 255, 255, 0.85);
+  }
 }

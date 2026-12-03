@@ -18,7 +18,7 @@ const ASCII_BANNER = `
  ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
 `.trim();
 
-export default function Terminal({ onExit, goToSection, portfolioData }) {
+export default function Terminal({ onExit, onMinimize, onMaximize, minimized, maximized, goToSection, portfolioData }) {
   const [history, setHistory] = useState([
     { type: 'banner', text: ASCII_BANNER },
     { type: 'output', text: "Type 'help' for available commands. Press ESC or click [GUI] for the dashboard." },
@@ -40,11 +40,11 @@ export default function Terminal({ onExit, goToSection, portfolioData }) {
 
   useEffect(() => {
     const handler = (e) => {
-      if (e.key === 'Escape') onExit();
+      if (e.key === 'Escape' && !minimized) onExit();
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [onExit]);
+  }, [onExit, minimized]);
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
@@ -124,15 +124,16 @@ export default function Terminal({ onExit, goToSection, portfolioData }) {
     <>
 
       <div
-        className="dark-surface mac-term"
+        className={`dark-surface mac-term${minimized ? ' is-min' : ''}${maximized ? ' is-max' : ''}`}
+        aria-hidden={minimized || undefined}
         onClick={e => e.stopPropagation()}
       >
         {/* Title bar */}
         <div className="mac-term-bar">
           <div className="mac-term-lights">
             <button type="button" className="mac-term-light mac-term-close" aria-label="Close terminal" title="Close" onClick={onExit} />
-            <button type="button" className="mac-term-light mac-term-min" aria-label="Minimise terminal" title="Minimise" onClick={onExit} />
-            <span className="mac-term-light mac-term-zoom" aria-hidden="true" />
+            <button type="button" className="mac-term-light mac-term-min" aria-label="Minimise terminal" title="Minimise" onClick={onMinimize} />
+            <button type="button" className="mac-term-light mac-term-zoom" aria-label="Maximise terminal" title="Maximise" onClick={onMaximize} />
           </div>
           <span className="mac-term-title">kabilan@portfolio: ~</span>
           <button type="button" className="mac-term-gui" onClick={onExit}>
