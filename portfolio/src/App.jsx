@@ -164,6 +164,7 @@ export default function App() {
       githubUrl="https://github.com/kabilan-srk"
       email={EMAIL}
       onGoTo={goToSection}
+      onShare={() => navigator.clipboard?.writeText('https://kabilansrk.me').then(() => flash('LINK COPIED'), () => flash('COPY FAILED'))}
       activeSection={activeSection}
       canBack={canBack(navHistory)}
       canForward={canForward(navHistory)}
