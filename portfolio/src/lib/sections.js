@@ -3,7 +3,6 @@ export const SECTIONS = [
   { id: 'experience', label: 'EXPERIENCE', aliases: ['exp'] },
   { id: 'projects', label: 'PROJECTS', aliases: [] },
   { id: 'skills', label: 'SKILLS', aliases: ['toolkit', 'sre-toolkit'] },
-  { id: 'learning', label: 'LEARNING', aliases: [] },
   { id: 'contact', label: 'CONTACT', aliases: [] },
 ];
 

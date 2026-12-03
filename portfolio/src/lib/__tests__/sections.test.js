@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { SECTIONS, resolveSection } from '../sections';
 
 describe('SECTIONS', () => {
-  it('lists the six nav sections in order', () => {
-    expect(SECTIONS.map(s => s.id)).toEqual(['home', 'experience', 'projects', 'skills', 'learning', 'contact']);
+  it('lists the five nav sections in order', () => {
+    expect(SECTIONS.map(s => s.id)).toEqual(['home', 'experience', 'projects', 'skills', 'contact']);
   });
 });
 
