@@ -1,14 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Wifi, BatteryFull, Search, Lock, ChevronLeft, ChevronRight, PanelLeft, Share, Plus, Copy,
+  Wifi, WifiOff, BatteryFull, Search, Lock, ChevronLeft, ChevronRight, PanelLeft, Share, Plus, Copy,
   Folder, FileText,
 } from 'lucide-react';
 import { formatMenuClock } from '../lib/macClock';
+import MenuBar from './MenuBar';
+import SectionThumb from './SectionThumb';
 import { SECTIONS } from '../lib/sections';
 import { buildSearchUrl } from '../lib/searchUrl';
 import { HomeIcon, ProjectsIcon, TerminalTileIcon, MailIcon, GithubTileIcon, ResumeIcon } from './DockIcons';
 
-const MENUS = ['Safari', 'File', 'Edit', 'View', 'Go', 'Window', 'Help'];
 
 function Clock() {
   const [now, setNow] = useState(() => new Date());
@@ -108,10 +109,72 @@ function Dock({ items }) {
 
 // Desktop scene around the page on wide screens; below 1280px the CSS makes every wrapper
 // transparent and hides the chrome, so phones and tablets get the plain page.
-export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, onShare, activeSection, canBack, canForward, onBack, onForward, onToggleTerminal, overlay, safariHidden, safariMax, onSafariClose, onSafariMax, onHome, termOpen, children }) {
+export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, onShare, onOpenPalette, onCopyEmail, activeSection, canBack, canForward, onBack, onForward, onToggleTerminal, overlay, safariHidden, safariMax, onSafariClose, onSafariMax, onHome, termOpen, children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [searchKey, setSearchKey] = useState(0);
+  const [online, setOnline] = useState(() => navigator.onLine !== false);
+  const [battery, setBattery] = useState(null);
+
+  useEffect(() => {
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down); };
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    navigator.getBattery?.().then(b => { if (alive) setBattery(Math.round(b.level * 100)); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  const goBackEntry = { label: 'Back', onClick: onBack, disabled: !canBack };
+  const goForwardEntry = { label: 'Forward', onClick: onForward, disabled: !canForward };
+  const menus = [
+    { label: 'k.', mark: true, items: [
+      { label: 'About Kabilan SRK', onClick: () => onGoTo('home') },
+      { label: 'Open Resume', onClick: onOpenResume },
+      { label: 'Contact', onClick: () => onGoTo('contact') },
+      'sep',
+      { label: 'Command Palette', shortcut: 'Ctrl K', onClick: onOpenPalette },
+    ] },
+    { label: 'Safari', strong: true, items: [
+      { label: 'Hide Safari', onClick: onSafariClose },
+      { label: 'Show Terminal', shortcut: 'Ctrl `', onClick: onToggleTerminal },
+    ] },
+    { label: 'File', items: [
+      { label: 'New Tab', onClick: () => setSearchKey(k => k + 1) },
+      { label: 'Open Resume', onClick: onOpenResume },
+      { label: 'Copy Link', onClick: onShare },
+      'sep',
+      { label: 'Close Window', onClick: onSafariClose },
+    ] },
+    { label: 'Edit', items: [{ label: 'Copy Email Address', onClick: onCopyEmail }] },
+    { label: 'View', items: [
+      { label: sidebarOpen ? 'Hide Sidebar' : 'Show Sidebar', onClick: () => setSidebarOpen(o => !o) },
+      { label: 'Show Tab Overview', onClick: () => setOverviewOpen(true) },
+      'sep',
+      { label: safariMax ? 'Exit Full Size' : 'Enter Full Size', onClick: onSafariMax },
+    ] },
+    { label: 'Go', items: [
+      goBackEntry,
+      goForwardEntry,
+      'sep',
+      ...SECTIONS.map(s => ({ label: s.label.charAt(0) + s.label.slice(1).toLowerCase(), onClick: () => onGoTo(s.id) })),
+    ] },
+    { label: 'Window', items: [
+      { label: 'Minimise', onClick: onSafariClose },
+      { label: safariMax ? 'Restore' : 'Zoom', onClick: onSafariMax },
+      'sep',
+      { label: 'Terminal', onClick: onToggleTerminal },
+    ] },
+    { label: 'Help', items: [
+      { label: 'Search', shortcut: 'Ctrl K', onClick: onOpenPalette },
+      { label: 'Open Terminal', shortcut: 'Ctrl `', onClick: onToggleTerminal },
+    ] },
+  ];
 
   useEffect(() => {
     if (!overviewOpen) return undefined;
@@ -121,18 +184,12 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
   }, [overviewOpen]);
   return (
     <div className="mac-desktop">
-      <div className="mac-menubar">
-        <div className="mac-menubar-left">
-          <span className="mac-mark">k.</span>
-          {MENUS.map((m, i) => <span key={m} className={i === 0 ? 'mac-menu-strong' : undefined}>{m}</span>)}
-        </div>
-        <div className="mac-menubar-right">
-          <BatteryFull size={16} aria-hidden="true" />
-          <Wifi size={15} aria-hidden="true" />
-          <Search size={14} aria-hidden="true" />
-          <Clock />
-        </div>
-      </div>
+      <MenuBar menus={menus}>
+        <span title={battery === null ? 'Battery' : `Battery ${battery}%`}><BatteryFull size={16} aria-hidden="true" /></span>
+        <span title={online ? 'Wi-Fi: connected' : 'Wi-Fi: offline'}>{online ? <Wifi size={15} aria-hidden="true" /> : <WifiOff size={15} aria-hidden="true" />}</span>
+        <button type="button" className="mac-bar-btn" aria-label="Search (command palette)" title="Search" onClick={onOpenPalette}><Search size={14} aria-hidden="true" /></button>
+        <Clock />
+      </MenuBar>
 
       <div className="mac-icons">
         <DeskIcon label="Experience" onClick={() => onGoTo('experience')} icon={<Folder size={56} strokeWidth={1.4} />} />
@@ -169,8 +226,8 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
                 {SECTIONS.map((s, i) => (
                   <button key={s.id} type="button" className={`mac-overview-card${activeSection === s.id ? ' is-active' : ''}`}
                     onClick={() => { onGoTo(s.id); setOverviewOpen(false); }}>
-                    <span className="mac-overview-num">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="mac-overview-name">{s.label.charAt(0) + s.label.slice(1).toLowerCase()}</span>
+                    <SectionThumb sectionId={s.id} />
+                    <span className="mac-overview-name"><span className="mac-overview-num">{String(i + 1).padStart(2, '0')}</span> {s.label.charAt(0) + s.label.slice(1).toLowerCase()}</span>
                   </button>
                 ))}
               </div>
