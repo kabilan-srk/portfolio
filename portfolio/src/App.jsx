@@ -6,10 +6,23 @@ import Footer from './components/Footer';
 import Dashboard from './components/Dashboard';
 import Terminal from './components/Terminal';
 import CommandPalette from './components/CommandPalette';
+import Boot from './components/Boot';
+import MacShell from './components/MacShell';
+import { shouldShowBoot, markBootShown } from './lib/bootGate';
 import { buildPaletteItems } from './lib/paletteItems';
 
 export default function App() {
   const [view, setView] = useState('dashboard');
+  const [booting, setBooting] = useState(() => {
+    let storage;
+    try { storage = window.sessionStorage; } catch { storage = { getItem() { throw new Error('blocked'); } }; }
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    return shouldShowBoot({ storage, reducedMotion });
+  });
+  const finishBoot = () => {
+    try { markBootShown(window.sessionStorage); } catch { /* storage unavailable */ }
+    setBooting(false);
+  };
   const toggleView = () => setView(v => (v === 'terminal' ? 'dashboard' : 'terminal'));
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [toast, setToast] = useState('');
@@ -117,7 +130,17 @@ export default function App() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
+    <>
+    {booting && <Boot onDone={finishBoot} />}
+    <MacShell
+      url="kabilansrk.me"
+      resumeUrl={portfolioData.personal.resumeUrl}
+      githubUrl="https://github.com/kabilan-srk"
+      email={EMAIL}
+      onGoTo={goToSection}
+      onToggleTerminal={toggleView}
+    >
+    <div style={{ minHeight: '100%', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
       <Navigation
         activeSection={activeSection}
         scrollToSection={scrollToSection}
@@ -151,5 +174,7 @@ export default function App() {
 
       <Footer name={portfolioData.personal.name} />
     </div>
+    </MacShell>
+    </>
   );
 }
