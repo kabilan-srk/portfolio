@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Mail, Server } from 'lucide-react';
+import { Github, Mail } from 'lucide-react';
 
 export default function Footer({ name }) {
   return (
@@ -52,17 +52,6 @@ export default function Footer({ name }) {
             onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
           >
             <Mail size={20} />
-          </a>
-          <a
-            href="https://api.kabilansrk.me"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="SRE Utilities API"
-            style={{ color: 'var(--text-muted)', transition: 'color 0.2s' }}
-            onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
-          >
-            <Server size={20} />
           </a>
         </div>
 
