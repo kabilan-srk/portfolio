@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { fetchIssue } from '../issueStatus';
+import { fetchIssue, deriveStatus } from '../issueStatus';
 
 const SRC = { repo: 'jenkins-infra/repository-permissions-updater', issue: 5450 };
 const body = b => ({ ok: true, status: 200, json: async () => b });
@@ -22,5 +22,15 @@ describe('fetchIssue shape validation', () => {
   it('accepts a real issue payload', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(body({ state: 'open', comments: 8, updated_at: '2026-11-21T10:00:00Z' })));
     await expect(fetchIssue(SRC)).resolves.toMatchObject({ state: 'open', comments: 8 });
+  });
+});
+
+describe('deriveStatus for pull requests', () => {
+  it.each([
+    [{ is_pr: true, state: 'open', merged: false }, 'IN REVIEW'],
+    [{ is_pr: true, state: 'closed', merged: true }, 'MERGED'],
+    [{ is_pr: true, state: 'closed', merged: false }, 'PR CLOSED'],
+  ])('labels %o as %s', (issue, label) => {
+    expect(deriveStatus(issue).label).toBe(label);
   });
 });

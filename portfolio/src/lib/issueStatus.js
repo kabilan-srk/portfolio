@@ -5,6 +5,11 @@ const TTL_MS = 5 * 60 * 1000;
 
 export function deriveStatus(issue) {
   if (!issue) return { label: null, tone: 'pending' };
+  if (issue.is_pr) {
+    if (issue.merged) return { label: 'MERGED', tone: 'live' };
+    if (issue.state === 'open') return { label: 'IN REVIEW', tone: 'pending' };
+    return { label: 'PR CLOSED', tone: 'closed' };
+  }
   if (issue.state === 'open') return { label: 'HOSTING REQUESTED', tone: 'pending' };
   if (issue.state_reason === 'completed') return { label: 'HOSTED', tone: 'live' };
   return { label: 'REQUEST CLOSED', tone: 'closed' };
@@ -29,6 +34,8 @@ export async function fetchIssue({ repo, issue }) {
     comments: j.comments,
     updated_at: j.updated_at,
     closed_at: j.closed_at,
+    is_pr: Boolean(j.pull_request),
+    merged: Boolean(j.pull_request?.merged_at),
   };
   try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch { /* ignore */ }
   return data;
