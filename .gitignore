@@ -2,3 +2,6 @@
 .DS_Store
 .env*
 .superpowers/
+
+# local planning notes
+docs/superpowers/
