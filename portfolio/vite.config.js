@@ -5,5 +5,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: './',
   plugins: [react()],
+  build: { rollupOptions: { input: ['index.html', 'rail.html'] } }, // the main site, and the train journey
   test: { environment: 'jsdom' },
 })

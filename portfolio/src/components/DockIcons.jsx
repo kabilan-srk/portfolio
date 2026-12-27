@@ -56,6 +56,22 @@ export function TerminalTileIcon() {
   );
 }
 
+// An electric engine seen from the front, on its track.
+export function TrainTileIcon() {
+  return (
+    <Tile id="dk-train" from="#ffd84a" to="#e0a400">
+      <path d="M36 78 L26 92 M64 78 L74 92" stroke="#4a4f57" strokeWidth="4" strokeLinecap="round" />
+      <path d="M30 85h40" stroke="#7a5a3a" strokeWidth="4" strokeLinecap="round" />
+      <path d="M40 20l10-8 10 8" fill="none" stroke="#33373c" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M31 21h38c4 0 6 2 7 6l4 27v18c0 4-2 6-6 6H26c-4 0-6-2-6-6V54l4-27c1-4 3-6 7-6z" fill="#f3f0e8" />
+      <path d="M20 55h60v10H20z" fill="#c4361f" />
+      <path d="M31 28h17v18H28zM52 28h17l3 18H52z" fill="#16202a" />
+      <circle cx="30" cy="71" r="3.6" fill="#fff3c4" stroke="#8a877f" />
+      <circle cx="70" cy="71" r="3.6" fill="#fff3c4" stroke="#8a877f" />
+    </Tile>
+  );
+}
+
 export function MailIcon() {
   return (
     <Tile id="dk-mail" from="#6cc7ff" to="#1769e0">

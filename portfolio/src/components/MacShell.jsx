@@ -8,7 +8,8 @@ import { BatteryStatus, WifiStatus, ClockStatus } from './StatusItems';
 import SectionThumb from './SectionThumb';
 import { SECTIONS } from '../lib/sections';
 import { buildSearchUrl } from '../lib/searchUrl';
-import { HomeIcon, ProjectsIcon, TerminalTileIcon, MailIcon, GithubTileIcon, ResumeIcon } from './DockIcons';
+import { TRAIN_URL, openTrain } from '../lib/train';
+import { HomeIcon, ProjectsIcon, TerminalTileIcon, TrainTileIcon, MailIcon, GithubTileIcon, ResumeIcon } from './DockIcons';
 
 
 // The address bar is a real search box: Enter opens Google in a new tab and the portfolio stays put.
@@ -91,7 +92,7 @@ function Dock({ items }) {
         const cls = `mac-dock-item${item.open ? ' is-open' : ''}${bounceKey === item.label ? ' is-bounce' : ''}`;
         const common = { className: cls, 'data-label': item.label, 'aria-label': item.label, style: { width: size, height: size } };
         return item.href
-          ? <a key={item.label} {...common} href={item.href} target={item.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer" onClick={() => activate({ label: item.label })}>{item.icon}</a>
+          ? <a key={item.label} {...common} href={item.href} target={item.sameTab || item.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer" onClick={() => activate({ label: item.label })}>{item.icon}</a>
           : <button key={item.label} type="button" {...common} onClick={() => activate(item)}>{item.icon}</button>;
       })}
     </nav>
@@ -172,6 +173,7 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
         <DeskIcon label="Skills" onClick={() => onGoTo('skills')} icon={<Folder size={56} strokeWidth={1.4} />} />
         <DeskIcon label="Contact" onClick={() => onGoTo('contact')} icon={<Folder size={56} strokeWidth={1.4} />} />
         <DeskIcon label="Resume.pdf" onClick={onOpenResume} icon={<FileText size={56} strokeWidth={1.2} className="mac-file" />} />
+        <DeskIcon label="Train journey" onClick={openTrain} icon={<div style={{ width: 56, height: 56 }}><TrainTileIcon /></div>} />
       </div>
 
       <div className={`mac-window${safariHidden ? ' is-min' : ''}${safariMax ? ' is-max' : ''}`} aria-hidden={safariHidden || undefined}>
@@ -217,6 +219,7 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
             ))}
             <p className="mac-side-head">Links</p>
             <button type="button" className="mac-side-item" onClick={onOpenResume}>Resume</button>
+            <a className="mac-side-item" href={TRAIN_URL}>Train journey</a>
             <a className="mac-side-item" href={githubUrl} target="_blank" rel="noreferrer">GitHub</a>
             <a className="mac-side-item" href={`mailto:${email}`}>Email</a>
           </aside>
@@ -230,6 +233,7 @@ export default function MacShell({ url, onOpenResume, githubUrl, email, onGoTo, 
           { label: 'Home', icon: <HomeIcon />, open: !safariHidden, onClick: onHome },
           { label: 'Projects', icon: <ProjectsIcon />, onClick: () => onGoTo('projects') },
           { label: 'Terminal', icon: <TerminalTileIcon />, open: termOpen, onClick: onToggleTerminal },
+          { label: 'Train journey', icon: <TrainTileIcon />, href: TRAIN_URL, sameTab: true },
           { label: 'Mail', icon: <MailIcon />, href: `mailto:${email}` },
           { label: 'GitHub', icon: <GithubTileIcon />, href: githubUrl },
           { label: 'Resume', icon: <ResumeIcon />, onClick: onOpenResume },

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Download, TerminalIcon, ArrowDown } from 'lucide-react';
+import { Download, TerminalIcon, TrainFront, ArrowDown } from 'lucide-react';
 import DotField from './DotField';
+import { TRAIN_URL } from '../lib/train';
 
 const capitalize = (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
 
@@ -50,6 +51,9 @@ export default function Home({ personal, onOpenTerminal, onOpenResume }) {
             <button className="btn btn-text" onClick={onOpenTerminal}>
               <TerminalIcon size={15} /> Terminal
             </button>
+            <a className="btn btn-text" href={TRAIN_URL}>
+              <TrainFront size={15} /> Train journey
+            </a>
           </div>
         </div>
 

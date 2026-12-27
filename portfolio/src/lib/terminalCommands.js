@@ -1,7 +1,8 @@
 import { fetchIssue, deriveStatus, timeAgo } from './issueStatus';
 import { resolveSection, SECTIONS } from './sections';
+import { openTrain } from './train';
 
-export const COMMANDS = ['help', 'whoami', 'about', 'ls', 'goto', 'cat', 'projects', 'skills', 'status', 'contact', 'open', 'clear', 'exit', 'q'];
+export const COMMANDS = ['help', 'whoami', 'about', 'ls', 'goto', 'cat', 'projects', 'skills', 'status', 'contact', 'open', 'train', 'clear', 'exit', 'q'];
 export const GOTO_TARGETS = ['home', 'experience', 'projects', 'skills', 'toolkit', 'contact'];
 export const CAT_TARGETS = ['experience', 'projects'];
 
@@ -47,6 +48,7 @@ function buildCommandMap(portfolioData, goToSection, onExit) {
       { type: 'output', text: '│  status            — live hosting status (GitHub)' },
       { type: 'output', text: '│  contact           — display contact info' },
       { type: 'output', text: '│  open <project>    — open project live URL' },
+      { type: 'output', text: '│  train             — ride from Tiruppur to Chennai' },
       { type: 'output', text: '│  clear             — clear terminal' },
       { type: 'output', text: '│  exit / q          — back to the dashboard' },
       { type: 'output', text: '└─────────────────────────────────────────────────────' },
@@ -102,6 +104,8 @@ function buildCommandMap(portfolioData, goToSection, onExit) {
       { type: 'output', text: '  email:   kabilansrkk@gmail.com' },
       { type: 'output', text: '  phone:   +91 available on request' },
     ],
+
+    train: () => { openTrain(); return [{ type: 'output', text: 'boarding at tiruppur...' }]; },
 
     clear: () => '__CLEAR__',
 
