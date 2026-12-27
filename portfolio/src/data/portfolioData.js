@@ -48,13 +48,13 @@ export const portfolioData = {
     {
       name: "GCE Rescue: permission check fix",
       category: "Open source · GoogleCloudPlatform",
-      description: "Fix submitted to gce-rescue, a tool that repairs VMs that will not boot. It could stop a VM and detach its boot disk, then fail to attach it for lack of an IAM permission. The fix checks that permission before the VM is stopped, with tests.",
+      description: "Fix merged into gce-rescue, a tool that repairs VMs that will not boot. It could stop a VM and detach its boot disk, then fail to attach it for lack of an IAM permission. The fix checks that permission before the VM is stopped, with tests.",
       technologies: ["Python", "GCP", "IAM", "pytest"],
       statusSource: { repo: "GoogleCloudPlatform/gce-rescue", issue: 335 },
-      badge: "In review",
+      badge: "Merged",
       liveLabel: "Pull request",
       liveUrl: "https://github.com/GoogleCloudPlatform/gce-rescue/pull/335",
-      githubUrl: "https://github.com/kabilan-srk/gce-rescue"
+      githubUrl: "https://github.com/GoogleCloudPlatform/gce-rescue/pull/335/files"
     }
   ],
   skills: {
