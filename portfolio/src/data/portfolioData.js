@@ -55,6 +55,17 @@ export const portfolioData = {
       liveLabel: "Pull request",
       liveUrl: "https://github.com/GoogleCloudPlatform/gce-rescue/pull/335",
       githubUrl: "https://github.com/GoogleCloudPlatform/gce-rescue/pull/335/files"
+    },
+    {
+      name: "GCE Rescue: root partition fix",
+      category: "Open source · GoogleCloudPlatform",
+      description: "Second fix merged into gce-rescue. Its Linux rescue script mounted the first partition, so a disk with /boot first got /boot mounted and still reported success. The script now picks the partition that has /etc and /usr, and fails when none does, with tests.",
+      technologies: ["Bash", "Linux", "Python", "pytest"],
+      statusSource: { repo: "GoogleCloudPlatform/gce-rescue", issue: 367 },
+      badge: "Merged",
+      liveLabel: "Pull request",
+      liveUrl: "https://github.com/GoogleCloudPlatform/gce-rescue/pull/367",
+      githubUrl: "https://github.com/GoogleCloudPlatform/gce-rescue/pull/367/files"
     }
   ],
   skills: {
